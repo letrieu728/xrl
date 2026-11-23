@@ -1,0 +1,561 @@
+{
+  "track": "E-trained-agent",
+  "paper_table1": {
+    "cartpole": {
+      "accuracy": 0.914,
+      "f1": 0.916
+    },
+    "lunarlander": {
+      "accuracy": 0.887,
+      "f1_weighted": 0.866
+    }
+  },
+  "cartpole": {
+    "episodes": {
+      "heuristic": 200,
+      "trained_dqn": 200
+    },
+    "transitions": {
+      "heuristic": 6115,
+      "trained_dqn": 39800
+    },
+    "bart_edge_count": {
+      "heuristic": 13,
+      "trained_dqn": 14
+    },
+    "bart_targets": {
+      "heuristic": {
+        "cart_position": [
+          "cart_position",
+          "cart_velocity",
+          "pole_angle"
+        ],
+        "cart_velocity": [
+          "cart_velocity",
+          "push"
+        ],
+        "pole_angle": [
+          "cart_velocity",
+          "pole_angle"
+        ],
+        "pole_velocity": [
+          "pole_angle",
+          "pole_velocity",
+          "push"
+        ],
+        "push": [
+          "cart_position",
+          "pole_angle",
+          "push"
+        ]
+      },
+      "trained_dqn": {
+        "cart_position": [
+          "cart_position",
+          "cart_velocity"
+        ],
+        "cart_velocity": [
+          "cart_velocity",
+          "push"
+        ],
+        "pole_angle": [
+          "pole_angle",
+          "pole_velocity"
+        ],
+        "pole_velocity": [
+          "pole_angle",
+          "pole_velocity",
+          "push"
+        ],
+        "push": [
+          "cart_position",
+          "cart_velocity",
+          "pole_angle",
+          "pole_velocity",
+          "push"
+        ]
+      }
+    },
+    "bart_structure_seconds": {
+      "heuristic": 242.1864874002058,
+      "trained_dqn": 2669.3604080300047
+    },
+    "baselines": {
+      "heuristic": {
+        "logistic_regression": {
+          "accuracy": 0.9076042518397384,
+          "f1": 0.9043183742591024
+        },
+        "decision_tree": {
+          "accuracy": 0.982011447260834,
+          "f1": 0.981574539363484
+        }
+      },
+      "trained_dqn": {
+        "logistic_regression": {
+          "accuracy": 0.7781407035175879,
+          "f1": 0.7743995912110373
+        },
+        "decision_tree": {
+          "accuracy": 0.9285175879396985,
+          "f1": 0.9278559655128693
+        }
+      }
+    },
+    "bart_fidelity": {
+      "heuristic": {
+        "environment": "CartPole-v0",
+        "method": "repository local BART weighted-treatment fidelity logic",
+        "valid_local_action_samples": 6114,
+        "test_samples": 2446,
+        "action_global_causes": [
+          "cart_position",
+          "pole_angle",
+          "push"
+        ],
+        "accuracy": 0.9161896974652494,
+        "f1": 0.9150435142975549
+      },
+      "trained_dqn": {
+        "environment": "CartPole-v0",
+        "method": "repository local BART weighted-treatment fidelity logic",
+        "valid_local_action_samples": 39799,
+        "test_samples": 15920,
+        "action_global_causes": [
+          "cart_position",
+          "pole_angle",
+          "pole_velocity",
+          "push"
+        ],
+        "accuracy": 0.7687185929648241,
+        "f1": 0.7660142348754448,
+        "computation": "memory-staged (A: SCM+mask+weights, B: reduced fits, C: combination) -- same SCM, split, fits and arithmetic as cartpole_bart_fidelity.py; see stage scripts",
+        "stageA": {
+          "action_global_causes": [
+            "cart_position",
+            "pole_angle",
+            "pole_velocity",
+            "push"
+          ],
+          "cause_set": [
+            0,
+            2,
+            3,
+            4
+          ],
+          "valid_local_action_samples": 39799,
+          "test_samples": 15920,
+          "weights_digest": "e1f72d97d3506bf9",
+          "local_digest": "3c7f661c4626acf5",
+          "test_y_digest": "9cac273ab72c31f1",
+          "elapsed_seconds": 2824.922304811
+        }
+      }
+    },
+    "gap_vs_paper_f1_pp": {
+      "heuristic": 0.1,
+      "trained_dqn": 15.0,
+      "gap_closed_pp": -14.9
+    }
+  },
+  "lunarlander": {
+    "episodes": {
+      "heuristic": 30,
+      "trained_dqn": 200
+    },
+    "transitions": {
+      "heuristic": 7382,
+      "trained_dqn": 91764
+    },
+    "bart_edge_count": {
+      "heuristic": 44,
+      "trained_dqn": 55
+    },
+    "bart_targets": {
+      "heuristic": {
+        "x": [
+          "x",
+          "vx"
+        ],
+        "y": [
+          "y"
+        ],
+        "vx": [
+          "vx",
+          "angle"
+        ],
+        "vy": [
+          "vy",
+          "left_contact"
+        ],
+        "angle": [
+          "angle",
+          "angular_velocity",
+          "left_contact",
+          "right_contact",
+          "fire_right_engine"
+        ],
+        "angular_velocity": [
+          "angular_velocity"
+        ],
+        "left_contact": [
+          "y",
+          "vy",
+          "left_contact",
+          "right_contact"
+        ],
+        "right_contact": [
+          "x",
+          "y",
+          "vy",
+          "left_contact",
+          "right_contact"
+        ],
+        "do_nothing": [
+          "vy",
+          "left_contact",
+          "right_contact",
+          "do_nothing",
+          "fire_main_engine"
+        ],
+        "fire_left_engine": [
+          "vx",
+          "vy",
+          "angle",
+          "angular_velocity",
+          "left_contact",
+          "fire_left_engine",
+          "fire_main_engine"
+        ],
+        "fire_main_engine": [
+          "x",
+          "vy",
+          "left_contact",
+          "right_contact",
+          "fire_main_engine"
+        ],
+        "fire_right_engine": [
+          "vx",
+          "vy",
+          "angle",
+          "angular_velocity",
+          "fire_right_engine"
+        ]
+      },
+      "trained_dqn": {
+        "x": [
+          "x",
+          "vx"
+        ],
+        "y": [
+          "y"
+        ],
+        "vx": [
+          "vx",
+          "angle"
+        ],
+        "vy": [
+          "vy",
+          "left_contact",
+          "do_nothing",
+          "fire_left_engine",
+          "fire_main_engine",
+          "fire_right_engine"
+        ],
+        "angle": [
+          "vx",
+          "angle",
+          "angular_velocity"
+        ],
+        "angular_velocity": [
+          "angular_velocity",
+          "right_contact",
+          "fire_left_engine",
+          "fire_right_engine"
+        ],
+        "left_contact": [
+          "y",
+          "vy",
+          "angle",
+          "left_contact",
+          "right_contact"
+        ],
+        "right_contact": [
+          "y",
+          "vy",
+          "angle",
+          "left_contact",
+          "right_contact",
+          "fire_left_engine"
+        ],
+        "do_nothing": [
+          "y",
+          "left_contact",
+          "right_contact",
+          "do_nothing",
+          "fire_main_engine"
+        ],
+        "fire_left_engine": [
+          "x",
+          "y",
+          "vx",
+          "vy",
+          "angle",
+          "angular_velocity",
+          "left_contact",
+          "fire_left_engine",
+          "fire_right_engine"
+        ],
+        "fire_main_engine": [
+          "y",
+          "vy",
+          "left_contact",
+          "right_contact",
+          "fire_main_engine"
+        ],
+        "fire_right_engine": [
+          "vx",
+          "vy",
+          "angle",
+          "angular_velocity",
+          "do_nothing",
+          "fire_main_engine",
+          "fire_right_engine"
+        ]
+      }
+    },
+    "bart_structure_seconds": {
+      "heuristic": 1086.4003205001354,
+      "trained_dqn": 11535.277220487
+    },
+    "baselines": {
+      "heuristic": {
+        "logistic_regression": {
+          "accuracy": 0.7720961733830003,
+          "f1_macro": 0.5990753758284416
+        },
+        "decision_tree": {
+          "accuracy": 0.7880121909922113,
+          "f1_macro": 0.627532065304094
+        }
+      },
+      "trained_dqn": {
+        "logistic_regression": {
+          "accuracy": 0.6121070124775241,
+          "f1_macro": 0.40987542097476587
+        },
+        "decision_tree": {
+          "accuracy": 0.6688007410232659,
+          "f1_macro": 0.606987893501756
+        }
+      }
+    },
+    "bart_fidelity": {
+      "heuristic": {
+        "environment": "LunarLander-v2",
+        "method": "repository local BART weighted-treatment fidelity logic, isolated per action",
+        "valid_local_action_samples": 7381,
+        "test_samples": 2953,
+        "accuracy": 0.8279715543515069,
+        "f1_macro": 0.6409663108209958,
+        "note": "Each one-vs-rest action score was computed in a separate Python/R process; rows without an active local cause use that action's test-set class prior."
+      },
+      "trained_dqn": {
+        "environment": "LunarLander-v2",
+        "method": "repository local BART weighted-treatment fidelity logic, isolated per action",
+        "valid_local_action_samples": 91763,
+        "test_samples": 36706,
+        "accuracy": 0.6530812401242304,
+        "f1_macro": 0.4571616616806084,
+        "note": "Each one-vs-rest action score was computed in a separate Python/R process; rows without an active local cause use that action's test-set class prior."
+      }
+    },
+    "bart_fidelity_weighted": {
+      "heuristic": {
+        "accuracy": 0.8279715543515069,
+        "f1_macro": 0.6409663108209958,
+        "f1_weighted": 0.8152212056579436,
+        "per_class": [
+          {
+            "action": "do_nothing",
+            "label": 0,
+            "precision": 0.8885017421602788,
+            "recall": 0.8620689655172413,
+            "f1": 0.8750857927247769,
+            "support": 1479
+          },
+          {
+            "action": "fire_left_engine",
+            "label": 1,
+            "precision": 0.8314606741573034,
+            "recall": 0.46540880503144655,
+            "f1": 0.5967741935483871,
+            "support": 159
+          },
+          {
+            "action": "fire_main_engine",
+            "label": 2,
+            "precision": 0.7652916073968705,
+            "recall": 0.9080168776371308,
+            "f1": 0.8305673485140872,
+            "support": 1185
+          },
+          {
+            "action": "fire_right_engine",
+            "label": 3,
+            "precision": 0.8695652173913043,
+            "recall": 0.15384615384615385,
+            "f1": 0.26143790849673204,
+            "support": 130
+          }
+        ],
+        "confusion_matrix": [
+          [
+            1275,
+            6,
+            197,
+            1
+          ],
+          [
+            29,
+            74,
+            56,
+            0
+          ],
+          [
+            99,
+            8,
+            1076,
+            2
+          ],
+          [
+            32,
+            1,
+            77,
+            20
+          ]
+        ],
+        "confusion_matrix_rows_true_cols_pred": [
+          "do_nothing",
+          "fire_left_engine",
+          "fire_main_engine",
+          "fire_right_engine"
+        ],
+        "test_label_counts": {
+          "do_nothing": 1479,
+          "fire_left_engine": 159,
+          "fire_main_engine": 1185,
+          "fire_right_engine": 130
+        },
+        "test_priors_used_as_fallback": [
+          0.500846596681341,
+          0.05384354893328818,
+          0.40128682695563833,
+          0.04402302742973248
+        ],
+        "zero_total_weight_rows_per_action": {
+          "do_nothing": 0,
+          "fire_left_engine": 16,
+          "fire_main_engine": 0,
+          "fire_right_engine": 1440
+        },
+        "rows_with_any_zero_total_weight": 1445
+      },
+      "trained_dqn": {
+        "accuracy": 0.6530812401242304,
+        "f1_macro": 0.4571616616806084,
+        "f1_weighted": 0.5921525045197272,
+        "per_class": [
+          {
+            "action": "do_nothing",
+            "label": 0,
+            "precision": 0.742741935483871,
+            "recall": 0.6067193675889329,
+            "f1": 0.6678752719361857,
+            "support": 9108
+          },
+          {
+            "action": "fire_left_engine",
+            "label": 1,
+            "precision": 0.8678815489749431,
+            "recall": 0.14662305176063115,
+            "f1": 0.2508641975308642,
+            "support": 5197
+          },
+          {
+            "action": "fire_main_engine",
+            "label": 2,
+            "precision": 0.6216866604410602,
+            "recall": 0.9509394572025052,
+            "f1": 0.7518460602901572,
+            "support": 18202
+          },
+          {
+            "action": "fire_right_engine",
+            "label": 3,
+            "precision": 0.6868131868131868,
+            "recall": 0.08930697785186949,
+            "f1": 0.15806111696522657,
+            "support": 4199
+          }
+        ],
+        "confusion_matrix": [
+          [
+            5526,
+            39,
+            3468,
+            75
+          ],
+          [
+            674,
+            762,
+            3725,
+            36
+          ],
+          [
+            803,
+            30,
+            17309,
+            60
+          ],
+          [
+            437,
+            47,
+            3340,
+            375
+          ]
+        ],
+        "confusion_matrix_rows_true_cols_pred": [
+          "do_nothing",
+          "fire_left_engine",
+          "fire_main_engine",
+          "fire_right_engine"
+        ],
+        "test_label_counts": {
+          "do_nothing": 9108,
+          "fire_left_engine": 5197,
+          "fire_main_engine": 18202,
+          "fire_right_engine": 4199
+        },
+        "test_priors_used_as_fallback": [
+          0.24813382008391,
+          0.1415844821010189,
+          0.4958862311338746,
+          0.11439546668119653
+        ],
+        "zero_total_weight_rows_per_action": {
+          "do_nothing": 403,
+          "fire_left_engine": 0,
+          "fire_main_engine": 469,
+          "fire_right_engine": 10103
+        },
+        "rows_with_any_zero_total_weight": 10935
+      }
+    },
+    "gap_vs_paper_weighted_f1_pp": {
+      "heuristic": 5.08,
+      "trained_dqn": 27.38,
+      "gap_closed_pp": -22.31
+    }
+  }
+}

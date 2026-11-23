@@ -1,0 +1,41 @@
+{
+  "checks": {
+    "cartpole_fidelity_recompute": {
+      "ok": true,
+      "detail": "acc=0.7687185929648241 (stored 0.7687185929648241, diff 0.000e+00); f1=0.7660142348754448 (stored 0.7660142348754448, diff 0.000e+00); test n=15920, valid=39799"
+    },
+    "lunarlander_checkpoints_share_split": {
+      "ok": true,
+      "detail": "test=True valid=True labels=True"
+    },
+    "lunarlander_fidelity_recompute": {
+      "ok": true,
+      "detail": "acc=0.6530812401242304 (diff 0.000e+00); macro-F1=0.4571616616806084 (diff 0.000e+00); weighted-F1=0.5921525045197272 (diff 0.000e+00); test n=36706, valid=91763"
+    },
+    "lunarlander_saved_predictions_match": {
+      "ok": true,
+      "detail": "y_true equal=True, y_pred equal=True"
+    },
+    "replay_cartpole": {
+      "ok": true,
+      "detail": "sha256=aa5de9f0b1b1440c26c69357bf496edc0926fbbc525756db4660a333aa9fa8a0 transitions=39800 (metadata 39800) keys=['actions', 'next_states', 'rewards', 'states']"
+    },
+    "replay_lunarlander": {
+      "ok": true,
+      "detail": "sha256=e460e7d39dede0f81e74a572da980f63db242463f5b4303a6acf8ca3136a92f0 transitions=91764 (metadata 91764) keys=['actions', 'next_states', 'rewards', 'states']"
+    },
+    "checkpoint_sha256_cartpole": {
+      "ok": true,
+      "detail": "dqn_run9_best_checkpoint.pt sha256=1c7e1f7fac3ebe8e... matches recorded=True"
+    },
+    "checkpoint_sha256_lunarlander": {
+      "ok": true,
+      "detail": "best_checkpoint.pt sha256=7b581ea510f9e86b... matches recorded=True"
+    },
+    "muc3_untouched": {
+      "ok": true,
+      "detail": "snapshot /tmp lost in VM restart; mtime fallback: 0 files modified after track start 2026-11-21 15:41 UTC; newest file in tree: 1794565489.9879615580 muc3/microRTS-thu-nghiem.md"
+    }
+  },
+  "passed": true
+}

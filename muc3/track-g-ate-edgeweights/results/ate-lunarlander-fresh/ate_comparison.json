@@ -1,0 +1,161 @@
+{
+  "fresh_repo_ate95_n": 40,
+  "draws_ate95_n": 47,
+  "stored_hte95_n": 44,
+  "refit_hte95_n": 39,
+  "fresh_vs_draws_ate95": {
+    "shared": 32,
+    "only_first": [
+      "action_fire_left_engine_t -> action_do_nothing_t+1",
+      "state_angular_velocity_t -> action_fire_main_engine_t+1",
+      "state_left_contact_t -> state_angle_t+1",
+      "state_left_contact_t -> state_angular_velocity_t+1",
+      "state_left_contact_t -> state_vy_t+1",
+      "state_vx_t -> action_fire_main_engine_t+1",
+      "state_vx_t -> state_x_t+1",
+      "state_x_t -> state_vy_t+1"
+    ],
+    "only_second": [
+      "action_fire_main_engine_t -> action_do_nothing_t+1",
+      "action_fire_right_engine_t -> state_angular_velocity_t+1",
+      "state_angle_t -> state_angular_velocity_t+1",
+      "state_angle_t -> state_right_contact_t+1",
+      "state_left_contact_t -> state_vx_t+1",
+      "state_right_contact_t -> state_angle_t+1",
+      "state_right_contact_t -> state_vy_t+1",
+      "state_vx_t -> action_do_nothing_t+1",
+      "state_vx_t -> state_left_contact_t+1",
+      "state_vx_t -> state_y_t+1",
+      "state_vy_t -> action_do_nothing_t+1",
+      "state_vy_t -> action_fire_right_engine_t+1",
+      "state_x_t -> action_do_nothing_t+1",
+      "state_x_t -> state_angular_velocity_t+1",
+      "state_x_t -> state_y_t+1"
+    ],
+    "jaccard": 0.5818
+  },
+  "fresh_vs_stored_hte95": {
+    "shared": 31,
+    "only_first": [
+      "action_fire_left_engine_t -> action_do_nothing_t+1",
+      "state_angular_velocity_t -> action_fire_main_engine_t+1",
+      "state_left_contact_t -> state_angular_velocity_t+1",
+      "state_right_contact_t -> state_angular_velocity_t+1",
+      "state_vx_t -> action_fire_main_engine_t+1",
+      "state_x_t -> state_vx_t+1",
+      "state_x_t -> state_vy_t+1",
+      "state_y_t -> action_fire_main_engine_t+1",
+      "state_y_t -> state_vy_t+1"
+    ],
+    "only_second": [
+      "action_fire_main_engine_t -> action_do_nothing_t+1",
+      "action_fire_main_engine_t -> action_fire_left_engine_t+1",
+      "action_fire_main_engine_t -> action_fire_main_engine_t+1",
+      "action_fire_right_engine_t -> state_angle_t+1",
+      "state_left_contact_t -> action_fire_left_engine_t+1",
+      "state_right_contact_t -> state_angle_t+1",
+      "state_vy_t -> action_do_nothing_t+1",
+      "state_vy_t -> action_fire_left_engine_t+1",
+      "state_vy_t -> action_fire_right_engine_t+1",
+      "state_vy_t -> state_left_contact_t+1",
+      "state_vy_t -> state_right_contact_t+1",
+      "state_x_t -> action_fire_main_engine_t+1",
+      "state_x_t -> state_right_contact_t+1"
+    ],
+    "jaccard": 0.5849
+  },
+  "fresh_vs_refit_hte95": {
+    "shared": 29,
+    "only_first": [
+      "action_fire_left_engine_t -> action_do_nothing_t+1",
+      "state_angle_t -> action_fire_left_engine_t+1",
+      "state_angle_t -> state_vx_t+1",
+      "state_angular_velocity_t -> action_fire_main_engine_t+1",
+      "state_left_contact_t -> state_angle_t+1",
+      "state_left_contact_t -> state_angular_velocity_t+1",
+      "state_left_contact_t -> state_vy_t+1",
+      "state_vx_t -> action_fire_main_engine_t+1",
+      "state_x_t -> state_vx_t+1",
+      "state_x_t -> state_vy_t+1",
+      "state_y_t -> action_fire_main_engine_t+1"
+    ],
+    "only_second": [
+      "action_fire_main_engine_t -> action_do_nothing_t+1",
+      "action_fire_main_engine_t -> action_fire_main_engine_t+1",
+      "action_fire_main_engine_t -> action_fire_right_engine_t+1",
+      "state_left_contact_t -> state_vx_t+1",
+      "state_right_contact_t -> action_fire_left_engine_t+1",
+      "state_right_contact_t -> state_vx_t+1",
+      "state_right_contact_t -> state_vy_t+1",
+      "state_vy_t -> action_do_nothing_t+1",
+      "state_vy_t -> action_fire_left_engine_t+1",
+      "state_x_t -> action_fire_main_engine_t+1"
+    ],
+    "jaccard": 0.58
+  },
+  "draws_vs_stored_hte95": {
+    "shared": 32,
+    "only_first": [
+      "action_fire_right_engine_t -> state_angular_velocity_t+1",
+      "state_angle_t -> state_angular_velocity_t+1",
+      "state_angle_t -> state_right_contact_t+1",
+      "state_left_contact_t -> state_vx_t+1",
+      "state_right_contact_t -> state_angular_velocity_t+1",
+      "state_right_contact_t -> state_vy_t+1",
+      "state_vx_t -> action_do_nothing_t+1",
+      "state_vx_t -> state_left_contact_t+1",
+      "state_vx_t -> state_y_t+1",
+      "state_x_t -> action_do_nothing_t+1",
+      "state_x_t -> state_angular_velocity_t+1",
+      "state_x_t -> state_vx_t+1",
+      "state_x_t -> state_y_t+1",
+      "state_y_t -> action_fire_main_engine_t+1",
+      "state_y_t -> state_vy_t+1"
+    ],
+    "only_second": [
+      "action_fire_main_engine_t -> action_fire_left_engine_t+1",
+      "action_fire_main_engine_t -> action_fire_main_engine_t+1",
+      "action_fire_right_engine_t -> state_angle_t+1",
+      "state_left_contact_t -> action_fire_left_engine_t+1",
+      "state_left_contact_t -> state_angle_t+1",
+      "state_left_contact_t -> state_vy_t+1",
+      "state_vx_t -> state_x_t+1",
+      "state_vy_t -> action_fire_left_engine_t+1",
+      "state_vy_t -> state_left_contact_t+1",
+      "state_vy_t -> state_right_contact_t+1",
+      "state_x_t -> action_fire_main_engine_t+1",
+      "state_x_t -> state_right_contact_t+1"
+    ],
+    "jaccard": 0.5424
+  },
+  "draws_vs_refit_hte95": {
+    "shared": 32,
+    "only_first": [
+      "action_fire_right_engine_t -> state_angular_velocity_t+1",
+      "state_angle_t -> action_fire_left_engine_t+1",
+      "state_angle_t -> state_angular_velocity_t+1",
+      "state_angle_t -> state_right_contact_t+1",
+      "state_angle_t -> state_vx_t+1",
+      "state_right_contact_t -> state_angle_t+1",
+      "state_vx_t -> action_do_nothing_t+1",
+      "state_vx_t -> state_left_contact_t+1",
+      "state_vx_t -> state_y_t+1",
+      "state_vy_t -> action_fire_right_engine_t+1",
+      "state_x_t -> action_do_nothing_t+1",
+      "state_x_t -> state_angular_velocity_t+1",
+      "state_x_t -> state_vx_t+1",
+      "state_x_t -> state_y_t+1",
+      "state_y_t -> action_fire_main_engine_t+1"
+    ],
+    "only_second": [
+      "action_fire_main_engine_t -> action_fire_main_engine_t+1",
+      "action_fire_main_engine_t -> action_fire_right_engine_t+1",
+      "state_right_contact_t -> action_fire_left_engine_t+1",
+      "state_right_contact_t -> state_vx_t+1",
+      "state_vx_t -> state_x_t+1",
+      "state_vy_t -> action_fire_left_engine_t+1",
+      "state_x_t -> action_fire_main_engine_t+1"
+    ],
+    "jaccard": 0.5926
+  }
+}

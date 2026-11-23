@@ -1,0 +1,319 @@
+{
+  "environment": "LunarLander-v2",
+  "method": "predictions reconstructed from the saved per-action local-BART weighted-treatment score checkpoints (no BART refit); aggregation identical to lunarlander_fidelity_aggregate.py",
+  "data_source": "Track E replay.npz (seed 99, 200 episodes, trained DQN policy, LunarLander best checkpoint ep 850) and this track's fidelity_scores checkpoints; BART was NOT rerun for these numbers",
+  "paper_metric": "weighted F1 for multiclass (arXiv:2610.42028v1, section 5.2)",
+  "valid_local_action_samples": 91763,
+  "test_samples": 36706,
+  "split": "valid = any action SCM with >1 non-self local cause (91,763 candidates kept); train_test_split(test_size=0.4, random_state=10, stratify=labels) -- author notebook cell 15",
+  "metrics": {
+    "accuracy": 0.6530812401242304,
+    "f1_macro": 0.4571616616806084,
+    "f1_weighted": 0.5921525045197272,
+    "per_class": [
+      {
+        "action": "do_nothing",
+        "label": 0,
+        "precision": 0.742741935483871,
+        "recall": 0.6067193675889329,
+        "f1": 0.6678752719361857,
+        "support": 9108
+      },
+      {
+        "action": "fire_left_engine",
+        "label": 1,
+        "precision": 0.8678815489749431,
+        "recall": 0.14662305176063115,
+        "f1": 0.2508641975308642,
+        "support": 5197
+      },
+      {
+        "action": "fire_main_engine",
+        "label": 2,
+        "precision": 0.6216866604410602,
+        "recall": 0.9509394572025052,
+        "f1": 0.7518460602901572,
+        "support": 18202
+      },
+      {
+        "action": "fire_right_engine",
+        "label": 3,
+        "precision": 0.6868131868131868,
+        "recall": 0.08930697785186949,
+        "f1": 0.15806111696522657,
+        "support": 4199
+      }
+    ],
+    "confusion_matrix": [
+      [
+        5526,
+        39,
+        3468,
+        75
+      ],
+      [
+        674,
+        762,
+        3725,
+        36
+      ],
+      [
+        803,
+        30,
+        17309,
+        60
+      ],
+      [
+        437,
+        47,
+        3340,
+        375
+      ]
+    ],
+    "confusion_matrix_rows_true_cols_pred": [
+      "do_nothing",
+      "fire_left_engine",
+      "fire_main_engine",
+      "fire_right_engine"
+    ],
+    "test_label_counts": {
+      "do_nothing": 9108,
+      "fire_left_engine": 5197,
+      "fire_main_engine": 18202,
+      "fire_right_engine": 4199
+    },
+    "test_priors_used_as_fallback": [
+      0.24813382008391,
+      0.1415844821010189,
+      0.4958862311338746,
+      0.11439546668119653
+    ],
+    "zero_total_weight_rows_per_action": {
+      "do_nothing": 403,
+      "fire_left_engine": 0,
+      "fire_main_engine": 469,
+      "fire_right_engine": 10103
+    },
+    "rows_with_any_zero_total_weight": 10935
+  },
+  "verification_vs_stored_bart_fidelity_json": {
+    "stored_bart_fidelity_json": {
+      "accuracy": 0.6530812401242304,
+      "f1_macro": 0.4571616616806084,
+      "valid_local_action_samples": 91763,
+      "test_samples": 36706
+    },
+    "accuracy_absolute_difference": 0.0,
+    "f1_macro_absolute_difference": 0.0,
+    "checkpoints_share_test_valid_labels": true
+  },
+  "split_reconstruction_check": {
+    "reconstructed_valid_matches_checkpoints": true,
+    "reconstructed_test_matches_checkpoints": true,
+    "valid_is_all_candidates": true,
+    "n_train": 55057,
+    "n_test": 36706
+  },
+  "prior_fallback_sensitivity": {
+    "notebook_train_priors": [
+      0.24810650780100624,
+      0.14159870679477632,
+      0.4958860816971502,
+      0.11440870370706722
+    ],
+    "predictions_changed_vs_test_priors": 0,
+    "accuracy_with_train_priors": 0.6530812401242304,
+    "f1_macro_with_train_priors": 0.4571616616806084,
+    "f1_weighted_with_train_priors": 0.5921525045197272
+  },
+  "score_checkpoints": {
+    "do_nothing": {
+      "path": "xrl-muc3-fixes/track-e-trained-agent/results/lunarlander/fidelity_scores/action_8.npz",
+      "bytes": 659752,
+      "sha256": "60f899db14fe493cd658b0ee775a032ea1aab06c1ddea04cc1a0e82d92a61ed3",
+      "keys": {
+        "score": [
+          36706
+        ],
+        "total_weight": [
+          36706
+        ],
+        "test_indices": [
+          36706
+        ],
+        "valid_indices": [
+          91763
+        ],
+        "action_next": [
+          36706
+        ]
+      },
+      "elapsed_seconds": 1352.0506094960006,
+      "global_causes": [
+        "y",
+        "left_contact",
+        "right_contact",
+        "fire_left_engine",
+        "fire_main_engine",
+        "fire_right_engine"
+      ]
+    },
+    "fire_left_engine": {
+      "path": "xrl-muc3-fixes/track-e-trained-agent/results/lunarlander/fidelity_scores/action_9.npz",
+      "bytes": 644364,
+      "sha256": "6257a8940108aeb5b508f5421a7dee5a089a1ab70dbfd7b05d72f791a2bf22ed",
+      "keys": {
+        "score": [
+          36706
+        ],
+        "total_weight": [
+          36706
+        ],
+        "test_indices": [
+          36706
+        ],
+        "valid_indices": [
+          91763
+        ],
+        "action_next": [
+          36706
+        ]
+      },
+      "elapsed_seconds": 2465.491988588999,
+      "global_causes": [
+        "x",
+        "y",
+        "vx",
+        "vy",
+        "angle",
+        "angular_velocity",
+        "left_contact",
+        "do_nothing",
+        "fire_right_engine"
+      ]
+    },
+    "fire_main_engine": {
+      "path": "xrl-muc3-fixes/track-e-trained-agent/results/lunarlander/fidelity_scores/action_10.npz",
+      "bytes": 653196,
+      "sha256": "3fa431efe24b84c4d32fcab986ade7d65cf449045bde8c6dba643f2afecd6c37",
+      "keys": {
+        "score": [
+          36706
+        ],
+        "total_weight": [
+          36706
+        ],
+        "test_indices": [
+          36706
+        ],
+        "valid_indices": [
+          91763
+        ],
+        "action_next": [
+          36706
+        ]
+      },
+      "elapsed_seconds": 3536.2299514640004,
+      "global_causes": [
+        "y",
+        "vy",
+        "left_contact",
+        "right_contact",
+        "fire_left_engine",
+        "fire_right_engine"
+      ]
+    },
+    "fire_right_engine": {
+      "path": "xrl-muc3-fixes/track-e-trained-agent/results/lunarlander/fidelity_scores/action_11.npz",
+      "bytes": 549928,
+      "sha256": "afdb9894cb80e74dcef048fb7d9c6626204869add040c11db6befb751ee28b34",
+      "keys": {
+        "score": [
+          36706
+        ],
+        "total_weight": [
+          36706
+        ],
+        "test_indices": [
+          36706
+        ],
+        "valid_indices": [
+          91763
+        ],
+        "action_next": [
+          36706
+        ]
+      },
+      "elapsed_seconds": 3312.658886672001,
+      "global_causes": [
+        "vx",
+        "vy",
+        "angle",
+        "angular_velocity",
+        "left_contact",
+        "do_nothing",
+        "fire_left_engine",
+        "fire_main_engine"
+      ]
+    }
+  },
+  "replay_file": {
+    "path": "xrl-muc3-fixes/track-e-trained-agent/results/lunarlander/replay.npz",
+    "bytes": 5606130,
+    "sha256": "e460e7d39dede0f81e74a572da980f63db242463f5b4303a6acf8ca3136a92f0",
+    "transitions": 91764,
+    "keys": {
+      "states": [
+        91764,
+        8
+      ],
+      "actions": [
+        91764
+      ],
+      "rewards": [
+        91764
+      ],
+      "next_states": [
+        91764,
+        8
+      ]
+    }
+  },
+  "original_bart_runtime_seconds": {
+    "fidelity_masks": {
+      "per_action_seconds": [
+        596.9796591269996,
+        580.2660416380004,
+        600.0885818279994,
+        590.3652922249994
+      ],
+      "sum_seconds": 2367.699574817999
+    },
+    "fidelity_scores": {
+      "per_action_seconds": [
+        1352.0506094960006,
+        2465.491988588999,
+        3536.2299514640004,
+        3312.658886672001
+      ],
+      "sum_seconds": 10666.431436221
+    },
+    "total_seconds": 13034.131011039
+  },
+  "bart_refit": false,
+  "caveat": "Weighted F1 belongs to the ORIGINAL BART run whose accuracy / macro-F1 are stored in bart_fidelity.json. A fresh BART rerun would give different numbers: the author path sets no seed (unseeded sample split in infer_causes_hte, unseeded dbarts fit), so cause sets and scores vary run to run.",
+  "script": "xrl-muc3-fixes/track-e-trained-agent/scripts/recompute_lunarlander_bart_weighted_f1.py",
+  "computed_at": "2026-11-22T04:52:03.144896+00:00",
+  "environment_versions": {
+    "python": "3.12.3",
+    "numpy": "1.26.4",
+    "scikit_learn": "1.5.2",
+    "r_dbarts": "not used by this script (no BART refit)"
+  },
+  "bart_environment_available": {
+    "used_by_this_script": false,
+    "rpy2": "3.5.17",
+    "r": "4.3.3",
+    "dbarts": "NOT-INSTALLED"
+  }
+}

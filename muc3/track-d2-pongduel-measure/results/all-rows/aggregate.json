@@ -1,0 +1,90 @@
+{
+  "mode": "all-rows",
+  "label": "GROUP-DEFINED metric -- NOT the paper's Table 1 metric (90.2/90.7). Measured on the group's heuristic-policy replay (seed 99, 200 ep).",
+  "plain_argmax": {
+    "n_test": 29778,
+    "accuracy": 0.9251460809993955,
+    "f1_weighted": 0.9246539592869857,
+    "f1_macro": 0.8410439816891825,
+    "f1_per_class": [
+      0.9356628835344241,
+      0.9052511415525114,
+      0.909223477943857,
+      0.9327429896689858,
+      0.7753846153846153,
+      0.6816143497757847,
+      0.936231884057971,
+      0.6837606837606838,
+      0.8095238095238095
+    ],
+    "true_counts": [
+      13921,
+      2651,
+      2725,
+      4712,
+      343,
+      134,
+      4832,
+      136,
+      324
+    ],
+    "pred_counts": [
+      14010,
+      2605,
+      2761,
+      4774,
+      307,
+      89,
+      4828,
+      98,
+      306
+    ],
+    "majority_class": 0,
+    "majority_accuracy": 0.46749277990462756,
+    "beats_majority": true
+  },
+  "notebook_literal_with_prior_fallback": {
+    "n_test": 29778,
+    "accuracy": 0.47451138424340117,
+    "f1_weighted": 0.31354521696983384,
+    "f1_macro": 0.08867997145926099,
+    "f1_per_class": [
+      0.6400791641736089,
+      0.10556348074179743,
+      0.05078683834048641,
+      0.001690259877456159,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "true_counts": [
+      13921,
+      2651,
+      2725,
+      4712,
+      343,
+      134,
+      4832,
+      136,
+      324
+    ],
+    "pred_counts": [
+      29533,
+      153,
+      71,
+      21,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "majority_class": 0,
+    "majority_accuracy": 0.46749277990462756,
+    "n_rows_with_col0_active": 6209,
+    "n_rows_fallback_to_prior": 23569,
+    "note": "Notebook cell 23 applied literally on all rows: rows where col 0 is not locally active fall back to the train prior (majority class). This is what the author's code outputs when the cell-11 fallback branch (empty valid set -> all steps) fires."
+  }
+}

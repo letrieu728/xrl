@@ -1,0 +1,82 @@
+{
+  "environment": "CartPole-v0",
+  "method": "repository local BART weighted-treatment fidelity logic",
+  "split": {
+    "test_size": 0.4,
+    "random_state": 10,
+    "stratify": false,
+    "label": "unstratified"
+  },
+  "valid_local_action_samples": 6091,
+  "test_samples": 2437,
+  "action_global_causes": [
+    "cart_position",
+    "pole_angle",
+    "push"
+  ],
+  "accuracy": 0.9286007386130488,
+  "f1": 0.9269521410579346,
+  "f1_weighted": 0.9285980923890438,
+  "confusion_matrix": [
+    [
+      1159,
+      85
+    ],
+    [
+      89,
+      1104
+    ]
+  ],
+  "test_label_counts": {
+    "0": 1244,
+    "1": 1193
+  },
+  "timing_seconds": {
+    "action_scm_refit": 103.6224368300027,
+    "reduced_models": 79.82649979000053,
+    "total": 767.8983396360018
+  },
+  "replay": {
+    "path": "/home/hatch/workspace/xrl-audit/repo/muc3/results/cartpole/replay.npz",
+    "sha256": "da5e73d17dc3ce749273e7c7f75a2b42f9183b63ed6c4f8f8a7c756a5fa89f09",
+    "bytes": 219083,
+    "keys": {
+      "states": {
+        "shape": [
+          6115,
+          4
+        ],
+        "dtype": "float64"
+      },
+      "actions": {
+        "shape": [
+          6115
+        ],
+        "dtype": "float64"
+      },
+      "rewards": {
+        "shape": [
+          6115
+        ],
+        "dtype": "float64"
+      },
+      "next_states": {
+        "shape": [
+          6115,
+          4
+        ],
+        "dtype": "float64"
+      }
+    },
+    "transitions": 6115
+  },
+  "versions": {
+    "python": "3.12.3",
+    "numpy": "1.26.4",
+    "scikit_learn": "1.5.2",
+    "dbarts": "0.9.34",
+    "repo": "github.com/yanmluk/causal-xrl",
+    "repo_commit": "ae9096e",
+    "repo_path_used": "/home/hatch/workspace/step3-scratch/causal-xrl-copy"
+  }
+}

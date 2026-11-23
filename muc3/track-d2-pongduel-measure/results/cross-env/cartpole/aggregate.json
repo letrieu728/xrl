@@ -1,0 +1,25 @@
+{
+  "env": "cartpole",
+  "label": "GROUP-DEFINED metric -- NOT the paper's Table 1 metric. Same design as the PongDuel all-rows group-defined metric (one-vs-rest BART, plain argmax, 60/40 stratified split seed 10).",
+  "data_sha256": "da5e73d17dc3ce749273e7c7f75a2b42f9183b63ed6c4f8f8a7c756a5fa89f09",
+  "n_test": 2446,
+  "accuracy": 0.9587080948487327,
+  "f1_weighted": 0.9587142602855783,
+  "f1_macro": 0.9586928435049569,
+  "f1_per_class": [
+    0.959486562374649,
+    0.9578991246352647
+  ],
+  "true_counts": [
+    1256,
+    1190
+  ],
+  "pred_counts": [
+    1237,
+    1209
+  ],
+  "majority_class": 0,
+  "majority_accuracy": 0.5134914145543745,
+  "beats_majority": true,
+  "wall_seconds": 50.385307495000234
+}

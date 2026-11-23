@@ -1,0 +1,345 @@
+{
+  "method": "PC/FCI/GES 5-run wall-clock averages (G10-phu)",
+  "note": "Full wall-clock time, plain causal-learn algorithms. NOT the authors' simulated-cost timer (eval_time notebooks monkeypatch BIC/CITestFast); Table 1 efficiency numbers are therefore not comparable to these.",
+  "reps": 5,
+  "versions": {
+    "python": "3.12.3",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "causal_learn": "0.1.4.8",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "scikit_learn": "1.9.1"
+  },
+  "environments": {
+    "cartpole": {
+      "representation": "[states(4), action] float64, no standardisation; identical matrix to cartpole_metrics.py PC/FCI.",
+      "n_rows": 6115,
+      "n_columns": 5,
+      "columns": [
+        "cart_position",
+        "cart_velocity",
+        "pole_angle",
+        "pole_velocity",
+        "push"
+      ],
+      "replay": {
+        "path": "/home/hatch/workspace/xrl-audit/repo/muc3/results/cartpole/replay.npz",
+        "sha256": "da5e73d17dc3ce749273e7c7f75a2b42f9183b63ed6c4f8f8a7c756a5fa89f09",
+        "bytes": 219083,
+        "keys": {
+          "states": {
+            "shape": [
+              6115,
+              4
+            ],
+            "dtype": "float64"
+          },
+          "actions": {
+            "shape": [
+              6115
+            ],
+            "dtype": "float64"
+          },
+          "rewards": {
+            "shape": [
+              6115
+            ],
+            "dtype": "float64"
+          },
+          "next_states": {
+            "shape": [
+              6115,
+              4
+            ],
+            "dtype": "float64"
+          }
+        },
+        "transitions": 6115
+      },
+      "pc_fisherz_wall_clock_s": {
+        "runs": [
+          0.11706798799787066,
+          0.09013062600206467,
+          0.09044628999981796,
+          0.09253241099941079,
+          0.038050906998250866
+        ],
+        "mean_s": 0.085645644399483,
+        "std_s": 0.0289102556105302,
+        "min_s": 0.038050906998250866,
+        "max_s": 0.11706798799787066
+      },
+      "fci_fisherz_wall_clock_s": {
+        "runs": [
+          0.19012202600060846,
+          0.1253360610025993,
+          0.11050070800047251,
+          0.11042348199771368,
+          0.1775865759991575
+        ],
+        "mean_s": 0.14279377060011028,
+        "std_s": 0.038229413307845676,
+        "min_s": 0.11042348199771368,
+        "max_s": 0.19012202600060846
+      },
+      "ges_wall_clock_s": {
+        "runs": [
+          0.1934892410026805,
+          0.19301405800069915,
+          0.18389740999919013,
+          0.18747570299819927,
+          0.18538916100078495
+        ],
+        "mean_s": 0.1886531146003108,
+        "std_s": 0.004389258575057208,
+        "min_s": 0.18389740999919013,
+        "max_s": 0.1934892410026805
+      },
+      "ges_n_edges_per_rep": [
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "ges_scores": [
+        43942.034617952995,
+        43942.034617952995,
+        43942.034617952995,
+        43942.034617952995,
+        43942.034617952995
+      ],
+      "ges_edges_last_rep": [
+        {
+          "source": "cart_position",
+          "target": "cart_velocity",
+          "kind": "undirected"
+        },
+        {
+          "source": "cart_position",
+          "target": "pole_angle",
+          "kind": "undirected"
+        },
+        {
+          "source": "cart_position",
+          "target": "pole_velocity",
+          "kind": "undirected"
+        },
+        {
+          "source": "cart_position",
+          "target": "push",
+          "kind": "undirected"
+        },
+        {
+          "source": "cart_velocity",
+          "target": "pole_angle",
+          "kind": "undirected"
+        },
+        {
+          "source": "cart_velocity",
+          "target": "pole_velocity",
+          "kind": "undirected"
+        },
+        {
+          "source": "pole_angle",
+          "target": "push",
+          "kind": "undirected"
+        }
+      ]
+    },
+    "lunarlander": {
+      "representation": "states only (8 cols), no standardisation; INCLUDE_ACTION=False per eval_time_Lunar Lander notebook and lunarlander_metrics.py.",
+      "n_rows": 7382,
+      "n_columns": 8,
+      "columns": [
+        "x",
+        "y",
+        "vx",
+        "vy",
+        "angle",
+        "angular_velocity",
+        "left_contact",
+        "right_contact"
+      ],
+      "replay": {
+        "path": "/home/hatch/workspace/xrl-audit/repo/muc3/results/lunarlander/replay.npz",
+        "sha256": "11ef1ea62efc6824a31994cb787e1a157b1869f5be92769f7c3c780bb628e03d",
+        "bytes": 449788,
+        "keys": {
+          "states": {
+            "shape": [
+              7382,
+              8
+            ],
+            "dtype": "float64"
+          },
+          "actions": {
+            "shape": [
+              7382
+            ],
+            "dtype": "int32"
+          },
+          "rewards": {
+            "shape": [
+              7382
+            ],
+            "dtype": "float64"
+          },
+          "next_states": {
+            "shape": [
+              7382,
+              8
+            ],
+            "dtype": "float64"
+          }
+        },
+        "transitions": 7382
+      },
+      "pc_fisherz_wall_clock_s": {
+        "runs": [
+          0.40611691500089364,
+          1.0695591999974567,
+          0.8172997159999795,
+          0.6219199260012829,
+          1.0001665189993219
+        ],
+        "mean_s": 0.7830124551997869,
+        "std_s": 0.27314903981954625,
+        "min_s": 0.40611691500089364,
+        "max_s": 1.0695591999974567
+      },
+      "fci_fisherz_wall_clock_s": {
+        "runs": [
+          0.8957950330004678,
+          2.3050110610020056,
+          1.3740545780019602,
+          3.29822581299959,
+          2.8915195939989644
+        ],
+        "mean_s": 2.1529212158005975,
+        "std_s": 1.0083874484310547,
+        "min_s": 0.8957950330004678,
+        "max_s": 3.29822581299959
+      },
+      "ges_wall_clock_s": {
+        "runs": [
+          1.2108762739990198,
+          1.5122390889991948,
+          1.1948086619995593,
+          2.771251932001178,
+          2.3938736529999005
+        ],
+        "mean_s": 1.8166099219997704,
+        "std_s": 0.722974142972508,
+        "min_s": 1.1948086619995593,
+        "max_s": 2.771251932001178
+      },
+      "ges_n_edges_per_rep": [
+        18,
+        18,
+        18,
+        18,
+        18
+      ],
+      "ges_scores": [
+        49162.549386459235,
+        49162.549386459235,
+        49162.549386459235,
+        49162.549386459235,
+        49162.549386459235
+      ],
+      "ges_edges_last_rep": [
+        {
+          "source": "x",
+          "target": "vx",
+          "kind": "directed"
+        },
+        {
+          "source": "x",
+          "target": "angle",
+          "kind": "directed"
+        },
+        {
+          "source": "x",
+          "target": "left_contact",
+          "kind": "directed"
+        },
+        {
+          "source": "y",
+          "target": "vy",
+          "kind": "directed"
+        },
+        {
+          "source": "y",
+          "target": "angle",
+          "kind": "directed"
+        },
+        {
+          "source": "y",
+          "target": "left_contact",
+          "kind": "directed"
+        },
+        {
+          "source": "y",
+          "target": "right_contact",
+          "kind": "directed"
+        },
+        {
+          "source": "vy",
+          "target": "vx",
+          "kind": "directed"
+        },
+        {
+          "source": "angular_velocity",
+          "target": "vx",
+          "kind": "directed"
+        },
+        {
+          "source": "left_contact",
+          "target": "vx",
+          "kind": "directed"
+        },
+        {
+          "source": "vx",
+          "target": "right_contact",
+          "kind": "directed"
+        },
+        {
+          "source": "left_contact",
+          "target": "vy",
+          "kind": "directed"
+        },
+        {
+          "source": "vy",
+          "target": "right_contact",
+          "kind": "directed"
+        },
+        {
+          "source": "angle",
+          "target": "angular_velocity",
+          "kind": "directed"
+        },
+        {
+          "source": "angle",
+          "target": "left_contact",
+          "kind": "directed"
+        },
+        {
+          "source": "angular_velocity",
+          "target": "left_contact",
+          "kind": "directed"
+        },
+        {
+          "source": "angular_velocity",
+          "target": "right_contact",
+          "kind": "directed"
+        },
+        {
+          "source": "left_contact",
+          "target": "right_contact",
+          "kind": "directed"
+        }
+      ]
+    }
+  }
+}
