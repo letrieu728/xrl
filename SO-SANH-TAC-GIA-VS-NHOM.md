@@ -2,10 +2,8 @@
 
 Ngày lập: 12/11/2026. Cập nhật nhóm 1, 2 và 3: 12/11/2026; rà soát
 đồng bộ toàn repo và sửa số PC/FCI MicroRTS: 13/11/2026; nhóm việc 4:
-15/11/2026. Ngày 16/11/2026: gỡ toàn bộ số liệu của hướng mở rộng cũ
-khỏi file này (còn trong lịch sử git); chỉ giữ số Mục 3 và hướng mở
-rộng mới đang lên kế hoạch (xem §9). **Cập nhật 23/11/2026: merge
-Tracks A–G (21–23/11/2026) — xem §11; các bảng dưới đây đã cập nhật
+15/11/2026. File này chỉ giữ số Mục 3 (tái lập). **Cập nhật 23/11/2026: merge
+Tracks A–G (21–23/11/2026) — xem §10; các bảng dưới đây đã cập nhật
 số chốt mới, số gốc giữ kèm để đối chiếu.** Mọi số trong file này đều đọc từ nguồn gốc ghi ở
 đầu mỗi mục — không bịa, không lấy số tác giả ghi thành số nhóm.
 Số thập phân viết theo kiểu Việt Nam (dấu phẩy).
@@ -15,7 +13,7 @@ Số thập phân viết theo kiểu Việt Nam (dấu phẩy).
 | Bên | Nguồn |
 |---|---|
 | Tác giả | Paper arXiv:2610.42028v1 (17 trang): Table 1 tr. 8, §5.1–§5.2, §6 (expert study), Appendix D + Hình 8. PDF gốc: `paper/CausalXRL-2610.42028.pdf`. Repo: github.com/yanmluk/causal-xrl, commit `ae9096e`. |
-| Nhóm — Mục 3 | `muc3/EXPERIMENT_REPORT.md` (đã sửa 12/11/2026, commit `5406c94`), `muc3/results/baselines_recomputed.json/.md`, `muc3/results/*/metrics.json`, `bart_fidelity.json`, `collection_metadata.json`, `replay.npz`, `muc3/microRTS-thu-nghiem.md`, `muc3/counterfactual-thu-nghiem.md`. Seed 99, Windows, BART thật (R/dbarts qua rpy2). **Bổ sung 21–23/11/2026 (Tracks A–G):** `muc3/track-a-multiseed/` (đa seed + split fix + timing 5 lần), `muc3/track-b-lunarlander-200ep/` (LunarLander 200 ep), `muc3/track-c-microrts/` (MicroRTS 200 ep), `muc3/track-d2-pongduel-measure/` (PongDuel GROUP-DEFINED), `muc3/track-e-trained-agent/` (DQN — âm tính), `muc3/track-f-remaining-gaps/` (G5/G6/G10/G13/G15 + PongDuel seed 2), `muc3/track-g-ate-edgeweights/` (ATE + trọng số cạnh, diagnostic). |
+| Nhóm — Mục 3 | `muc3/EXPERIMENT_REPORT.md` (đã sửa 12/11/2026, commit `5406c94`), `muc3/results/baselines_recomputed.json/.md`, `muc3/results/*/metrics.json`, `bart_fidelity.json`, `collection_metadata.json`, `replay.npz`, `muc3/microRTS-thu-nghiem.md`, `muc3/counterfactual-thu-nghiem.md`. Seed 99, Windows, BART thật (R/dbarts qua rpy2). **Bổ sung 21–23/11/2026 (Tracks A–G):** `muc3/track-a-multiseed/` (đa seed + split fix + timing 5 lần), `muc3/track-b-lunarlander-200ep/` (LunarLander 200 ep), `muc3/track-c-microrts/` (MicroRTS 200 ep), `muc3/track-d2-pongduel-measure/` (PongDuel GROUP-DEFINED), `muc3/track-f-remaining-gaps/` (G5/G6/G10/G13/G15 + PongDuel seed 2), `muc3/track-g-ate-edgeweights/` (ATE + trọng số cạnh, diagnostic). |
 
 ## Cách đọc — các nhãn caveat dùng trong toàn file
 
@@ -223,7 +221,7 @@ text; paper không ghi tổng số cạnh bằng chữ).
 
 Nhóm: **chưa có số sensitivity trong repo hiện tại.** Số sensitivity
 CartPole/LunarLander chạy trước đây đã gỡ khỏi repo ngày 16/11/2026
-cùng hướng mở rộng cũ (còn trong lịch sử git); khi nào chạy lại thì ghi
+(còn trong lịch sử git); khi nào chạy lại thì ghi
 kèm mức CI và chỉ so xu hướng với số của tác giả, không so số tuyệt đối
 (vì khác môi trường).
 
@@ -282,13 +280,7 @@ Chi tiết: `muc3/counterfactual-thu-nghiem.md`.
 
 ---
 
-## 9. Hướng mở rộng mới
-
-Hướng mở rộng mới (đang lên kế hoạch, chưa có kết quả): Causal-Guided RL — đóng kín vòng lặp hành động → tự soi chiếu nhân quả → sửa sai, dùng đồ thị nhân quả ngay trong lúc train để cảnh báo/phạt quyết định tự hủy và thưởng cho chuỗi hành động dẫn tới kết quả tốt. Làm pilot nhỏ trước, đăng ký tiêu chí trước, báo cáo cả khi kết quả âm tính — theo bài học từ nhóm 4 (mô phỏng phẫu thuật đồ thị không đạt kiểm chứng), độ tin cậy của đồ thị phải được chứng minh, không được giả định.
-
----
-
-## 10. Những gì còn thiếu / chưa làm được (tóm tắt)
+## 9. Những gì còn thiếu / chưa làm được (tóm tắt)
 
 1. Fidelity MicroRTS theo Table 1: **không đo được, đã chẩn đoán tới
    cấp cơ chế** (nhóm 3) — không phải "không làm". **Cập nhật 23/11/2026
@@ -306,22 +298,21 @@ Hướng mở rộng mới (đang lên kế hoạch, chưa có kết quả): Cau
    paper không đo được (tập valid rỗng về mặt cấu trúc); repo không có
    BART phân loại theo đúng notebook của tác giả.
 5. GES (baseline học cấu trúc thứ ba paper nhắc tới): đã chạy ở nhóm 3
-   nhưng **đã gỡ khỏi repo ngày 16/11/2026** cùng hướng mở rộng cũ (còn
+   nhưng **đã gỡ khỏi repo ngày 16/11/2026** (còn
    trong lịch sử git); hiện repo không còn số GES.
 6. ~~Ảnh đồ thị Mục 3, case study local kiểu Hình 4: không làm~~ —
    **đã làm ở nhóm 1** (ảnh trên Drive + case study hàng 1131). Phân
    tích trọng số cạnh: **cập nhật 23/11/2026 (Track G): đã có** —
    CartPole refit (10/13 cạnh đã lưu ổn định, 2 cạnh fragile) +
    ATE LunarLander (xem §5); trọng số là diagnostic, không thay đồ thị
-   đã lưu (bản nhóm 4 đã gỡ ngày 16/11/2026, còn trong lịch sử git).
+   đã lưu.
 7. Sensitivity theo ngưỡng CI: chưa có trong repo hiện tại (số
-   CartPole/LunarLander cũ đã gỡ ngày 16/11/2026 cùng hướng mở rộng cũ,
+   CartPole/LunarLander cũ đã gỡ ngày 16/11/2026,
    còn trong lịch sử git).
 8. Counterfactual cho PongDuel/MicroRTS: **không làm** (CartPole +
    LunarLander heuristic 25/25, nhóm 2).
-9. Train agent RL / so sánh XRL trained-vs-heuristic: đã gỡ khỏi repo
-   ngày 16/11/2026 cùng hướng mở rộng cũ (còn trong lịch sử git);
-   hướng mở rộng mới xem §9.
+9. Train agent RL / so sánh XRL trained-vs-heuristic: không thuộc phạm
+   vi tái lập của repo này, không làm.
 10. Mask valid-step từng mẫu của Mục 3 không được lưu. Số baseline DT
     LunarLander cũ trong `metrics.json` (accuracy 78,80%, macro-F1
     62,75%) không tái hiện được đúng bằng script đã commit: accuracy
@@ -333,12 +324,12 @@ Hướng mở rộng mới (đang lên kế hoạch, chưa có kết quả): Cau
     ghi số cạnh mất (5 rồi 3) bằng chữ — khi trích thì ghi rõ là đếm
     từ hình.
 12. Biểu đồ so sánh cũ (kèm cột GES và số sensitivity): đã gỡ khỏi repo
-    ngày 16/11/2026 cùng hướng mở rộng cũ; ảnh cũ còn trên Drive, không
+    ngày 16/11/2026; ảnh cũ còn trên Drive, không
     trích số từ đó.
 
 ---
 
-## 11. Merge Tracks A–G — 23/11/2026 (tóm tắt số chốt)
+## 10. Merge Tracks A–G — 23/11/2026 (tóm tắt số chốt)
 
 | Track | Số chốt | File nguồn |
 |---|---|---|
@@ -349,10 +340,9 @@ Hướng mở rộng mới (đang lên kế hoạch, chưa có kết quả): Cau
 | C — MicroRTS 200 ep | 10.001 transitions; 24 cạnh; dedup 0 dòng; valid set vẫn rỗng; fallback GROUP-DEFINED 26,75% / 29,38% | `muc3/track-c-microrts/results/TRACK-C-REPORT-200EP.md` |
 | D — PongDuel | Valid rỗng (59.050 / 15.394 / 0); GROUP-DEFINED 92,51% / 92,47% / 84,10% (seed 42: 92,22% / 92,18% / 83,94%); #Rep=12 đã giải thích; notebook-literal 47,45% (chú thích) | `muc3/track-d2-pongduel-measure/MERGE-NOTE.md` |
 | D — PongDuel seed 2 | 53 vs 52 cạnh, Jaccard 0,810, 14/21 target giống hệt | `muc3/track-f-remaining-gaps/results/pongduel-seed2/comparison_vs_stored.md` |
-| E — DQN (ÂM TÍNH) | CartPole 76,87% / 76,60%; LunarLander 65,31% / 59,22% / 45,72%; gap LL −27,38pp; giả thuyết G3 **bị bác bỏ** | `muc3/track-e-trained-agent/REPORT.md` |
 | F — Gap còn lại | G6-LL không có gap; G5 diagnostic; G10/G13/G15 đã đóng | `muc3/track-f-remaining-gaps/GAPS-CLOSURE-REPORT.md` |
 | G — ATE / trọng số cạnh | ATE LL fresh 46/40/34, Jaccard vs HTE ~0,54–0,59; CartPole 10/13 cạnh đã lưu ổn định, 2 fragile refit-only | `muc3/track-g-ate-edgeweights/REPORT.md` |
 
 Nhãn bắt buộc khi trích: số PongDuel và fallback MicroRTS là
 **GROUP-DEFINED** (không so Table 1); số Track G là **diagnostic**
-(không đổi headline); số Track E là **âm tính** (không phải tái hiện).
+(không đổi headline).

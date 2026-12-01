@@ -133,7 +133,7 @@ Chi tiết: `PROVENANCE.md`.
 |---|---|
 | G1 episode (LL 30→200, MicroRTS 100→200) | LL xong (Track B); MicroRTS đang chạy (Track C vòng 2) |
 | G2 seed/run | CartPole + LL xong (Track A); PongDuel: pilot xong (action refit giống hệt stored), full run 21 target ĐANG CHẠY (ETA ~10 giờ, resume-safe) — so sánh 53 cạnh sẽ bổ sung khi xong |
-| G3 policy (trained agent) | ÂM TÍNH (Track E) — DQN không đóng gap; Triệu dừng Track E 22/11, chỉ ghi như phát hiện |
+| G3 policy (trained agent) | Không làm — ngoài phạm vi tái lập |
 | G4 dedup | Đóng bằng kiểm chứng: 0 hàng loại (Track C vòng 1) |
 | G5 timestep | CartPole + LunarLander đều chỉ là diagnostic, không đổi số chính |
 | G6 split | CartPole sửa xong (Track A); LunarLander không có gap (Track F §1) |

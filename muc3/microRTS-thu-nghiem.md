@@ -302,7 +302,7 @@ học chạy được đầu-cuối**, không phải bản sao kết quả của
   torch 2.5.1+cpu (thay torch 1.8.0 trong requirements 2021 — không cài
   được trên Python 3.12), JPype1 1.7.1, numpy 1.26.4, pandas 2.1.4,
   scikit-learn 1.5.2, Flask 2.2.2, rpy2 3.5.17, dice-ml 0.7.2 (dùng ở
-  fallback, xem báo cáo Mục 4).
+  fallback, xem `muc3/counterfactual-thu-nghiem.md`).
 - Shim **ngoài code tác giả** (trong venv/script chạy, đều ghi rõ lý do):
   1. `gym` 0.21.0: vá 1 chuỗi specifier `opencv-python>=3.` → `>=3.0`
      trong bản copy sdist để `pip` build được; vá `registration.py`
@@ -723,7 +723,7 @@ rồi mới `/get_local_causal`.
 
 - Cùng venv bước 3 (Python 3.12.3, torch 2.5.1+cpu, …); freeze mới:
   `muc3/results/microrts/group2-venv-freeze.txt`. Thêm `box2d-py`
-  2.3.8 + `pygame` 2.6.1 (cho LunarLander ở Mục 4, không ảnh hưởng
+  2.3.8 + `pygame` 2.6.1 (cho LunarLander, không ảnh hưởng
   MicroRTS) và SWIG 4.2.0 (apt, để build box2d).
 - R 4.3.3 + dbarts 0.9.34: sau VM restart, R bị xóa khỏi `/usr/local`
   và được khôi phục bằng apt replay; `dbarts` còn trong

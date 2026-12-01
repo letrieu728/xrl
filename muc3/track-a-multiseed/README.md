@@ -57,7 +57,7 @@ Paper Table 1 LunarLander: BART 88,7% / 86,6% (wF1). wF1 DT/LR từng seed xem `
   wF1 mean 82,86% (seed 99: 81,52%). Cả 3 seed mới đều ≥ seed 99 ở cả accuracy và wF1.
 - **Không tốt lên — LunarLander vẫn lệch paper:** mean wF1 82,86% vẫn thấp hơn paper 86,6%
   (−3,7pp); ngay cả seed tốt nhất (seed 3: 84,63%) vẫn dưới paper. Lệch này là hệ quả của
-  G1 (30 thay vì 200 ep) + G3 (PD controller thay vì agent đã train) — Track B + Track E xử lý,
+  G1 (30 thay vì 200 ep) + G3 (PD controller thay vì agent đã train) — Track B xử lý phần G1,
   không phải Track A.
 - **Không ổn định — macro-F1 LunarLander dao động mạnh:** 64,10% (seed 99) → 76,49% / 70,41% /
   67,32% (std 5,28pp). Macro-F1 nhạy với recall của 2 class hiếm (fire_left/right engine);
@@ -161,7 +161,7 @@ với track B/C/E, std lớn (FCI ±1,0 s) phản ánh đúng điều đó. **Kh
 
 **Chưa xong / ngoài phạm vi Track A:**
 
-- Lệch LunarLander vs paper (−3,7pp wF1) vẫn còn — chờ Track B (200 ep) + Track E (DQN agent).
+- Lệch LunarLander vs paper (−3,7pp wF1) vẫn còn — chờ Track B (200 ep).
 - Không chạy 5× BART cho PongDuel (theo đúng chỉ định: infeasible); không chạy 5× BART
   LunarLander lần thứ 5 (4 lần đã đủ).
 

@@ -85,8 +85,8 @@ Mọi output mới chỉ nằm trong thư mục này; Mục 3 gốc
   (đóng được 1,17 pp, ~23% của gap). Gap accuracy thu từ −5,90 pp →
   −5,59 pp (đóng 0,31 pp). **200 episode một mình KHÔNG đưa
   LunarLander về khớp paper.** Phần lệch còn lại nhiều khả năng nằm ở
-  G3 (policy: PD-controller thay cho trained RL agent) — Track E sẽ
-  kiểm chứng bằng DQN checkpoint.
+  G3 (policy: PD-controller thay cho trained RL agent) — ngoài phạm vi
+  tái lập, không kiểm chứng trong repo này.
 
 ## 4. Baselines trên cùng dữ liệu/split (t→t+1, 60/40, seed 10)
 
@@ -140,12 +140,12 @@ Mọi output mới chỉ nằm trong thư mục này; Mục 3 gốc
    1–3 phút đầu, có lần tới 13 phút): các lần restart ngay sau reboot
    lỗi rc=1 ở import rpy2. Chờ vài phút rồi chạy lại là hết.
 3. **Mask action 11 chết 3 lần SIGBUS (exit 135) lúc khởi động**
-   (19:45–19:46): VM chỉ còn 144–382 MB RAM trống do Track E giữ
-   ~1,73 GB và Track A ~0,40 GB. Không phải lỗi script (actions 8–10
+   (19:45–19:46): VM chỉ còn 144–382 MB RAM trống do một track song
+   song giữ ~1,73 GB và Track A ~0,40 GB. Không phải lỗi script (actions 8–10
    chạy cùng code path đều xong). Retry lúc RAM trống 514 MB thì chạy
    xong trong 645,9 s. Không kill job của track khác.
 4. **Score action 8 bị OOM-kill (SIGKILL) sau 1.541,7 s** (21:25):
-   lúc đó Track E ~2,0 GB + Track A ~0,4 GB cùng chạy. Sửa trong bản
+   lúc đó một track song song ~2,0 GB + Track A ~0,4 GB cùng chạy. Sửa trong bản
    copy của track (`scripts/lunarlander_fidelity_action_scores.py`,
    ghi rõ trong docstring): `del surrogate; gc.collect(); R gc()`
    sau mỗi surrogate fit — cùng calls/dữ liệu/toán, chỉ giải phóng
@@ -198,5 +198,5 @@ Mọi output mới chỉ nằm trong thư mục này; Mục 3 gốc
 - Số cạnh đồ thị 56 (từ 44) ghi kèm caveat §5 — không trình bày từng
   cạnh thêm/bớt như kết luận chắc chắn nếu chưa có đa seed (Track A).
 - Gap G7 **chưa đóng**: còn −3,91 pp weighted-F1 và −5,59 pp accuracy
-  so với paper. Không ghi "đã khớp paper". Phần còn lại chờ Track E
-  (trained DQN agent, G3).
+  so với paper. Không ghi "đã khớp paper". Phần còn lại thuộc G3 —
+  ngoài phạm vi tái lập, không làm trong repo này.

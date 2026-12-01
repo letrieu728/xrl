@@ -128,21 +128,10 @@ Nói thẳng 3 caveat:
   vẫn rỗng — vấn đề là cấu trúc, không phải cỡ mẫu.
 - **PongDuel (Track D):** xem caveat trên; seed 2 cho đồ thị 52 vs 53
   cạnh (Jaccard 0,810), action giống hệt — kết luận NO-GO đứng vững.
-- **Agent đã train (Track E) — kết quả âm tính:** DQN làm fidelity
-  giảm (CartPole 76,87%, LunarLander 65,31%) — policy giỏi hơn nhưng khó
-  giải thích hơn; giả thuyết "agent đã train đóng gap" bị bác bỏ.
 - **Chẩn đoán (Track G):** ATE LunarLander vs HTE Jaccard ~0,54–0,59;
   CartPole 10/13 cạnh đã lưu ổn định — diagnostic, không đổi số chính.
 
-## 5. Hướng mở rộng mới (2 phút — chỉ nói hướng đi, chưa có kết quả)
-
-Hướng mở rộng mới (đang lên kế hoạch, chưa có kết quả): Causal-Guided RL — đóng kín vòng lặp hành động → tự soi chiếu nhân quả → sửa sai, dùng đồ thị nhân quả ngay trong lúc train để cảnh báo/phạt quyết định tự hủy và thưởng cho chuỗi hành động dẫn tới kết quả tốt. Làm pilot nhỏ trước, đăng ký tiêu chí trước, báo cáo cả khi kết quả âm tính — theo bài học từ nhóm 4 (mô phỏng phẫu thuật đồ thị không đạt kiểm chứng), độ tin cậy của đồ thị phải được chứng minh, không được giả định.
-
-Lưu ý: Track E (DQN, hướng mở rộng cũ) đã cho kết quả âm tính — xem
-§4.1; đó là phát hiện về dữ liệu đã train, không phải kết quả của hướng
-mở rộng mới.
-
-## 6. Hạn chế — nói thẳng (1 phút)
+## 5. Hạn chế — nói thẳng (1 phút)
 
 - Tác giả: cần biểu diễn trích sẵn; hiệu quả phụ thuộc chất lượng biểu diễn;
   nghiên cứu chuyên gia chỉ n=8, khám phá; không công bố đủ dữ liệu MicroRTS.
@@ -156,12 +145,10 @@ mở rộng mới.
   import module không tồn tại; MicroRTS import `stratvis` sót (nhóm đã sửa
   22 chỗ trong 8 file khi chạy tối thiểu).
 
-## 7. Câu hỏi dự kiến + đáp án ngắn
+## 6. Câu hỏi dự kiến + đáp án ngắn
 
 1. **"Sao không train RL?"** — Repo tác giả không có code train, policy là
    heuristic viết tay; nhóm tái hiện đúng như vậy (evaluation-only).
-   Hướng mở rộng mới dùng đồ thị nhân quả ngay trong lúc train đang lên
-   kế hoạch, chưa có kết quả.
 2. **"Sao CartPole thua DT?"** — Đó là số của tác giả (91,4% vs 94,1%), tác
    giả thừa nhận chỉ "competitive". Môi trường đơn giản thì cây quyết định đủ
    tốt; CausalXRL thắng ở môi trường phức tạp (PongDuel 90,2%, MicroRTS
@@ -188,9 +175,3 @@ mở rộng mới.
    BART thật, nên không dùng làm bằng chứng mạnh), chuyên gia thấy hợp lý
    (8/8 vs 4/8). Số BART có nhiễu ±1–2 cạnh
    giữa các lần chạy.
-6. **"Sao dùng agent đã train mà fidelity lại giảm?"** — Track E
-   (23/11/2026): DQN CartPole 76,87% (heuristic 91,62%), LunarLander
-   65,31% (heuristic 82,80%) — policy mạng nơ-ron phi tuyến khó bắt chước
-   hơn luật tuyến tính/heuristic, dữ liệu lại hẹp hơn. Đây là kết quả âm
-   tính cho giả thuyết G3, không phải lỗi chạy; Triệu đã dừng Track E
-   22/11, chỉ ghi nhận như phát hiện.

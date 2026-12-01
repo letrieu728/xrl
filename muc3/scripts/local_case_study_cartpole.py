@@ -17,7 +17,7 @@ models on the SAME replay with the SAME per-target call the Mục 3
 scripts used (``infer_causes_hte`` on ``replay_t`` -> target at
 ``t+1``; see ``cartpole_bart_target.py``). The refit is seeded
 (``--seed``, default 99, one ``numpy`` seed before the target loop, as
-in the Mục 4 comparison script) so the train/test splits are
+in the group comparison script) so the train/test splits are
 reproducible, but ``infer_causes_hte`` uses the global RNG and the R
 BART sampler, so refit global causes may differ slightly from the
 stored Mục 3 lists. Both are recorded in the output JSON and any
@@ -31,7 +31,7 @@ LOCAL- MODEL CONVENTION (authors' code, read, not re-derived)
   the fidelity notebook queries ``xrl.local_causal_network`` /
   ``scm[action].local_treatments`` (``eval_fidelity_Cart Pole.ipynb``
   cells 11 and 23). No rescaling is applied to the query, matching the
-  notebook and the Mục 4 replication. NOTE: the HTE decision trees
+  notebook and the group replication. NOTE: the HTE decision trees
   were fitted on STANDARDIZED estimation data inside
   ``infer_causes_hte``, while the query is raw-scale; this scale
   mismatch is the authors' own behaviour and is kept for fidelity. A
@@ -74,9 +74,9 @@ AUTHOR REPO
 -----------
 ``--repo`` must point at a checkout of github.com/yanmluk/causal-xrl
 at commit ``ae9096e`` (the commit Mục 3 used). If omitted, the script
-looks in ``$CXRL_REPO``, ``/tmp/causal-xrl-auth``, the Mục 4 persistent
-copy, and ``./repo-causal-xrl``, in that order. No repo file is edited;
-the sklearn ``_tree.DTYPE`` compatibility shim from the Mục 4 scripts
+looks in ``$CXRL_REPO``, ``/tmp/causal-xrl-auth``, and
+``./repo-causal-xrl``, in that order. No repo file is edited;
+the sklearn ``_tree.DTYPE`` compatibility shim from the group scripts
 is applied in-process only.
 
 OUTPUTS (``--out-dir``, default ``../results/cartpole``)
@@ -84,7 +84,7 @@ OUTPUTS (``--out-dir``, default ``../results/cartpole``)
     local_case_study.json
     graphs/local_case_study.png
 
-REQUIREMENTS: the Mục 4 venv (rpy2 + R ``dbarts`` 0.9.34 + gymnasium
+REQUIREMENTS: the replication venv (rpy2 + R ``dbarts`` 0.9.34 + gymnasium
 is NOT needed here), e.g.::
 
     .venv-ablation/bin/python muc3/scripts/local_case_study_cartpole.py \\
@@ -133,9 +133,6 @@ def resolve_repo(cli_repo):
         candidates.append(Path(os.environ["CXRL_REPO"]))
     candidates += [
         Path("/tmp/causal-xrl-auth"),
-        Path.home() / "workspace" / "goals" /
-        "cschttt-new-presentation-paper-selection" / "files" /
-        "causalxrl-muc4-mo-rong" / "repo-causal-xrl",
         Path.cwd() / "repo-causal-xrl",
     ]
     for cand in candidates:

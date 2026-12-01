@@ -48,7 +48,7 @@ OUTPUTS (repo layout, under ``muc3/results/<env>/graphs/``)
 
 USAGE
 -----
-Run with a Python that has networkx + matplotlib, e.g. the Mục 4 venv::
+Run with a Python that has networkx + matplotlib, e.g. the replication venv::
 
     .venv-ablation/bin/python muc3/scripts/plot_muc3_graphs.py [--env ENV]
 
@@ -71,7 +71,7 @@ import networkx as nx
 HERE = Path(__file__).resolve().parent
 RESULTS = HERE.parent / "results"
 
-STATE_COLOR = "#cfe8ff"   # same state/action colours as Mục 4 draw_dbn
+STATE_COLOR = "#cfe8ff"   # same state/action colours as the group draw_dbn
 ACTION_COLOR = "#ffe4c2"
 ISOLATED_COLOR = "#e8e8e8"
 EDGE_COLOR = "#444444"

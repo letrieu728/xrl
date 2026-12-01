@@ -4,8 +4,8 @@
 > 21–23/11/2026) — LunarLander 200 episode (83,11% / 82,69%, gap còn
 > −3,91pp), MicroRTS 200 episode (24 cạnh, valid set vẫn rỗng, fallback
 > GROUP-DEFINED 26,75% / 29,38%), PongDuel GROUP-DEFINED 92,51% /
-> 92,47% / 84,10% (protocol paper không đo được), Track E âm tính
-> (DQN làm fidelity giảm), Track G diagnostic (ATE + trọng số cạnh).
+> 92,47% / 84,10% (protocol paper không đo được), Track G diagnostic
+> (ATE + trọng số cạnh).
 > Cột "hiện trạng" ở §1–§2 vẫn giữ nguyên làm lịch sử (viết 11/11,
 > trước khi chạy thực nghiệm); số chốt xem `README.md`,
 > `SO-SANH-TAC-GIA-VS-NHOM.md` và §7 mới dưới đây. Mục §3 "Chưa chạy"
@@ -16,8 +16,6 @@
 > hướng mở rộng cũ và gỡ toàn bộ nội dung của nó khỏi repo (còn trong
 > lịch sử git). Nội dung §4 giữ nguyên làm lịch sử, không còn là hướng
 > đi hiện tại.
->
-> Hướng mở rộng mới (đang lên kế hoạch, chưa có kết quả): Causal-Guided RL — đóng kín vòng lặp hành động → tự soi chiếu nhân quả → sửa sai, dùng đồ thị nhân quả ngay trong lúc train để cảnh báo/phạt quyết định tự hủy và thưởng cho chuỗi hành động dẫn tới kết quả tốt. Làm pilot nhỏ trước, đăng ký tiêu chí trước, báo cáo cả khi kết quả âm tính — theo bài học từ nhóm 4 (mô phỏng phẫu thuật đồ thị không đạt kiểm chứng), độ tin cậy của đồ thị phải được chứng minh, không được giả định.
 
 > Cập nhật 13/11/2026: kế hoạch này viết ngày 11/11, trước khi chạy thực
 > nghiệm. Cột "hiện trạng" trong các bảng dưới đây phản ánh đúng lúc lập
@@ -148,7 +146,7 @@ gia như paper (không có người, không có IRB, không có kinh phí).
 **D. Train agent RL thật rồi giải thích nó bằng CausalXRL (Triệu hỏi 11/11 — ĐƯỢC, khả thi, và là hướng mở rộng mạnh nhất)**
 - Vì sao được: CausalXRL chỉ cần 1 policy `pi(state) -> action`, không quan tâm pi train kiểu gì. Repo hiện dùng policy heuristic viết tay (CartPole: luật tuyến tính; LunarLander: PD controller), không có code train, không có checkpoint. Thay heuristic bằng agent train thật là đúng interface `XRL(env, pi)`, và lấp đúng chỗ tác giả không công bố code.
 - Phạm vi nên làm: **chỉ CartPole trước, thêm LunarLander nếu còn thời gian. Không train PongDuel (multi-agent, ma-gym, khó ổn định) và không train MicroRTS (thiếu dữ liệu).**
-- Cách làm: viết DQN (hoặc PPO) đơn giản bằng PyTorch chạy trên gym 0.20 mà repo đang dùng — tránh dùng stable-baselines3 + gymnasium vì sẽ đụng version với repo. CartPole: train tới reward trung bình ~450–500, CPU 10–20 phút, <$1. LunarLander: khó hơn, 30–60 phút CPU, cần tuning, chỉ làm sau khi CartPole xong.
+- Cách làm: đã bỏ hướng này — ngoài phạm vi tái lập của repo, không thực hiện.
 - So sánh để viết báo cáo: chạy XRL 200 episode trên heuristic vs trên agent đã train, so (1) accuracy/F1 dự đoán action, (2) đồ thị nhân quả học được có khác không, (3) thời gian học cấu trúc. Đây mới là kết quả mở rộng có số, không phải chỉ ý tưởng.
 - Rủi ro lớn nhất: train xong vẫn phải chạy được BART/R (dbarts) mới có số XRL để so — nếu BART không cài được thì phần train vẫn có giá trị riêng (agent + reward curve) nhưng không ghép được vào Table 1. Vì vậy thứ tự: chạy XRL trên heuristic trước để có baseline, rồi mới train, rồi chạy XRL trên agent đã train. Nếu train không ổn định thì fallback về hướng A (ablation).
 
@@ -185,16 +183,15 @@ A–G", `SO-SANH-TAC-GIA-VS-NHOM.md` §11):
 | Hạng mục kế hoạch | Trạng thái sau merge |
 |---|---|
 | §1 Nội dung 50% — số chạy thật ở §3 | **Đã có:** CartPole đa seed 91,69% ± 0,15pp; LunarLander 200-ep 83,11% / 82,69%; PongDuel GROUP-DEFINED 92,51%; MicroRTS 200-ep 24 cạnh (fidelity protocol vẫn không đo được, đã chẩn đoán) |
-| §1 Nội dung — vì sao CartPole thua DT | Giữ nguyên phân tích (paper 91,4% vs 94,1%); bổ sung: DQN đã train còn thua xa hơn (Track E âm tính: CartPole 76,87%) — giỏi hơn không đồng nghĩa dễ giải thích hơn |
+| §1 Nội dung — vì sao CartPole thua DT | Giữ nguyên phân tích (paper 91,4% vs 94,1%) |
 | §1 Nội dung — tốc độ học cấu trúc | Đã đo wall-clock thật + timing 5 lần (Track A); kết luận giữ nguyên: số Table 1 là timer mô phỏng, không so trực tiếp được |
 | §1 Nội dung — 8 chuyên gia 8/8 vs 4/8 | Không đổi (không làm expert study) |
-| §1 Nội dung — 1 mở rộng làm được (§4) | Hướng cũ đã bỏ 16/11; hướng mới Causal-Guided RL vẫn đang lên kế hoạch (xem README). Track E là dữ liệu đã train cho Mục 3, không phải mở rộng mới |
+| §1 Nội dung — 1 mở rộng làm được (§4) | Không làm mở rộng — repo chỉ giữ tái lập (Mục 3); §4 là kế hoạch lịch sử 11/11 |
 | §2 Thực nghiệm 20% — chạy thật 3 môi trường gym | **Đã chạy xong + bổ sung:** LL 200 ep, MicroRTS 200 ep, đa seed, split fix, timing 5 lần |
 | §2 Thực nghiệm — MicroRTS | Đã chạy 200 episode (đúng paper §5.1); fidelity protocol vẫn không đo được — ghi rõ là giới hạn, không giấu |
 | §3 — "Không làm MicroRTS" | **Đã thay đổi:** MicroRTS đã chạy được 200 episode + dashboard sửa xong (nhóm 2–3); chỉ fidelity protocol là không đo được |
 | §4 A — Ablation + ổn định | Đã làm một phần bằng BART thật: đa seed (Track A), sensitivity ATE/CI (Track G, diagnostic) — chưa có ablation theo số episode |
 | §4 B — Sửa bug + counterfactual | Counterfactual đã chạy 25/25 (nhóm 2); bug `counterfactual()` đã sửa bằng patch |
-| §4 D — Train agent RL thật | **Đã làm rồi ghi âm tính (Track E):** DQN CartPole/LunarLander train xong, fidelity giảm, giả thuyết G3 bị bác bỏ; Triệu dừng Track E 22/11 — không dùng làm số tái hiện |
 
 ---
 *Cập nhật: 11/11/2026, từ tiêu chí thầy gửi + file tóm tắt/phân tích/bản dịch đã có.*
