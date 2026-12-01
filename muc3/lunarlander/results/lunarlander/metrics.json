@@ -1,0 +1,268 @@
+{
+  "environment": "LunarLander-v2",
+  "seed": 99,
+  "episodes": 200,
+  "evaluation_scope": "heuristic PD-controller evaluation only; no RL training",
+  "baselines": {
+    "logistic_regression": {
+      "accuracy": 0.7788193059433586,
+      "f1_macro": 0.6399414741246572
+    },
+    "decision_tree": {
+      "accuracy": 0.8208017550857599,
+      "f1_macro": 0.7041401676965139
+    }
+  },
+  "structure_seconds": {
+    "bart_hte_isolated_target_sum": 11701.548746761997,
+    "pc_fisherz_wall_clock_8_state_columns": 6.2927036599999155,
+    "fci_fisherz_wall_clock_8_state_columns": 5.085230463999778
+  },
+  "bart_targets": [
+    {
+      "target_index": 0,
+      "target": "x",
+      "causes": [
+        "x",
+        "vx"
+      ],
+      "cause_indices": [
+        0,
+        2
+      ],
+      "method": "BART heterogeneous treatment effects",
+      "one_hot_actions": true,
+      "elapsed_seconds": 842.1870837009992
+    },
+    {
+      "target_index": 1,
+      "target": "y",
+      "causes": [
+        "y"
+      ],
+      "cause_indices": [
+        1
+      ],
+      "method": "BART heterogeneous treatment effects",
+      "one_hot_actions": true,
+      "elapsed_seconds": 1189.0182539599991
+    },
+    {
+      "target_index": 2,
+      "target": "vx",
+      "causes": [
+        "vx",
+        "angle",
+        "left_contact"
+      ],
+      "cause_indices": [
+        2,
+        4,
+        6
+      ],
+      "method": "BART heterogeneous treatment effects",
+      "one_hot_actions": true,
+      "elapsed_seconds": 1386.9990647599989
+    },
+    {
+      "target_index": 3,
+      "target": "vy",
+      "causes": [
+        "vy",
+        "do_nothing"
+      ],
+      "cause_indices": [
+        3,
+        8
+      ],
+      "method": "BART heterogeneous treatment effects",
+      "one_hot_actions": true,
+      "elapsed_seconds": 1202.90172755
+    },
+    {
+      "target_index": 4,
+      "target": "angle",
+      "causes": [
+        "angle",
+        "angular_velocity",
+        "left_contact",
+        "right_contact"
+      ],
+      "cause_indices": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "method": "BART heterogeneous treatment effects",
+      "one_hot_actions": true,
+      "elapsed_seconds": 1422.5781519819998
+    },
+    {
+      "target_index": 5,
+      "target": "angular_velocity",
+      "causes": [
+        "angular_velocity",
+        "left_contact",
+        "right_contact",
+        "fire_right_engine"
+      ],
+      "cause_indices": [
+        5,
+        6,
+        7,
+        11
+      ],
+      "method": "BART heterogeneous treatment effects",
+      "one_hot_actions": true,
+      "elapsed_seconds": 1099.0220276320001
+    },
+    {
+      "target_index": 6,
+      "target": "left_contact",
+      "causes": [
+        "y",
+        "vy",
+        "angle",
+        "angular_velocity",
+        "left_contact",
+        "right_contact"
+      ],
+      "cause_indices": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "method": "BART heterogeneous treatment effects",
+      "one_hot_actions": true,
+      "elapsed_seconds": 823.1913263940005
+    },
+    {
+      "target_index": 7,
+      "target": "right_contact",
+      "causes": [
+        "y",
+        "vy",
+        "angle",
+        "angular_velocity",
+        "left_contact",
+        "right_contact"
+      ],
+      "cause_indices": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "method": "BART heterogeneous treatment effects",
+      "one_hot_actions": true,
+      "elapsed_seconds": 876.4213237489994
+    },
+    {
+      "target_index": 8,
+      "target": "do_nothing",
+      "causes": [
+        "y",
+        "vy",
+        "angle",
+        "left_contact",
+        "right_contact",
+        "do_nothing",
+        "fire_main_engine"
+      ],
+      "cause_indices": [
+        1,
+        3,
+        4,
+        6,
+        7,
+        8,
+        10
+      ],
+      "method": "BART heterogeneous treatment effects",
+      "one_hot_actions": true,
+      "elapsed_seconds": 1062.2097861419998
+    },
+    {
+      "target_index": 9,
+      "target": "fire_left_engine",
+      "causes": [
+        "vx",
+        "vy",
+        "angle",
+        "angular_velocity",
+        "left_contact",
+        "right_contact",
+        "fire_left_engine",
+        "fire_main_engine"
+      ],
+      "cause_indices": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        10
+      ],
+      "method": "BART heterogeneous treatment effects",
+      "one_hot_actions": true,
+      "elapsed_seconds": 650.381389034
+    },
+    {
+      "target_index": 10,
+      "target": "fire_main_engine",
+      "causes": [
+        "x",
+        "y",
+        "vy",
+        "left_contact",
+        "right_contact",
+        "fire_main_engine"
+      ],
+      "cause_indices": [
+        0,
+        1,
+        3,
+        6,
+        7,
+        10
+      ],
+      "method": "BART heterogeneous treatment effects",
+      "one_hot_actions": true,
+      "elapsed_seconds": 667.627746077
+    },
+    {
+      "target_index": 11,
+      "target": "fire_right_engine",
+      "causes": [
+        "vx",
+        "angle",
+        "angular_velocity",
+        "left_contact",
+        "right_contact",
+        "fire_main_engine",
+        "fire_right_engine"
+      ],
+      "cause_indices": [
+        2,
+        4,
+        5,
+        6,
+        7,
+        10,
+        11
+      ],
+      "method": "BART heterogeneous treatment effects",
+      "one_hot_actions": true,
+      "elapsed_seconds": 479.0108657810001
+    }
+  ],
+  "timing_note": "BART time sums 12 isolated processes over state and one-hot action targets. PC/FCI follow the timing notebook's state-only representation and report full wall-clock time."
+}

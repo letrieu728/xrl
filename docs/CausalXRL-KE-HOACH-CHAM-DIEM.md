@@ -1,16 +1,16 @@
 # Kế hoạch chấm điểm CausalXRL — theo tiêu chí thầy gửi (11/11/2026)
 
-> **Cập nhật 23/11/2026:** merge Tracks A–G (bổ sung Mục 3,
-> 21–23/11/2026) — LunarLander 200 episode (83,11% / 82,69%, gap còn
-> −3,91pp), MicroRTS 200 episode (24 cạnh, valid set vẫn rỗng, fallback
-> GROUP-DEFINED 26,75% / 29,38%), PongDuel GROUP-DEFINED 92,51% /
-> 92,47% / 84,10% (protocol paper không đo được), Track G diagnostic
-> (ATE + trọng số cạnh).
-> **Cập nhật 01/12/2026:** MicroRTS mở rộng lên 500 episode (Track C
-> vòng 3, đúng protocol 500-ep của tác giả xác nhận qua email
-> 30/11/2026) — 22 cạnh, valid set vẫn rỗng, fallback GROUP-DEFINED
-> 24,94% / 27,51%; số 200-ep giữ làm đối chiếu; checkpoint `agent-3.pt`
-> đã xác minh trùng byte với bản tác giả gửi.
+> **Cập nhật 23/11/2026:** merge đợt kiểm chứng protocol bổ sung Mục 3
+> (21–23/11/2026) — LunarLander 200 episode (83,11% / 82,69%, gap còn
+> −3,91pp), MicroRTS 200 episode (24 cạnh, tập valid vẫn rỗng),
+> PongDuel fidelity theo protocol paper không đo được (tập valid
+> rỗng) — bỏ qua.
+> **Cập nhật 01/12/2026:** MicroRTS mở rộng lên 500 episode (đúng
+> protocol 500-ep của tác giả xác nhận qua email 30/11/2026) — 22
+> cạnh, tập valid vẫn rỗng; số 200-ep giữ làm đối chiếu; checkpoint
+> `agent-3.pt` đã xác minh trùng byte với bản tác giả gửi. Cùng ngày,
+> gói được dọn theo phạm vi tái lập: gỡ mọi số nhóm tự định nghĩa, số
+> gộp theo nhiều seed và chẩn đoán ngoài protocol.
 > Cột "hiện trạng" ở §1–§2 vẫn giữ nguyên làm lịch sử (viết 11/11,
 > trước khi chạy thực nghiệm); số chốt xem `README.md`,
 > `SO-SANH-TAC-GIA-VS-NHOM.md` và §7 mới dưới đây. Mục §3 "Chưa chạy"
@@ -153,7 +153,7 @@ gia như paper (không có người, không có IRB, không có kinh phí).
 - Phạm vi nên làm: **chỉ CartPole trước, thêm LunarLander nếu còn thời gian. Không train PongDuel (multi-agent, ma-gym, khó ổn định) và không train MicroRTS (thiếu dữ liệu).**
 - Cách làm: đã bỏ hướng này — ngoài phạm vi tái lập của repo, không thực hiện.
 - So sánh để viết báo cáo: chạy XRL 200 episode trên heuristic vs trên agent đã train, so (1) accuracy/F1 dự đoán action, (2) đồ thị nhân quả học được có khác không, (3) thời gian học cấu trúc. Đây mới là kết quả mở rộng có số, không phải chỉ ý tưởng.
-- Rủi ro lớn nhất: train xong vẫn phải chạy được BART/R (dbarts) mới có số XRL để so — nếu BART không cài được thì phần train vẫn có giá trị riêng (agent + reward curve) nhưng không ghép được vào Table 1. Vì vậy thứ tự: chạy XRL trên heuristic trước để có baseline, rồi mới train, rồi chạy XRL trên agent đã train. Nếu train không ổn định thì fallback về hướng A (ablation).
+- Rủi ro lớn nhất: train xong vẫn phải chạy được BART/R (dbarts) mới có số XRL để so — nếu BART không cài được thì phần train vẫn có giá trị riêng (agent + reward curve) nhưng không ghép được vào Table 1. Vì vậy thứ tự: chạy XRL trên heuristic trước để có baseline, rồi mới train, rồi chạy XRL trên agent đã train. Nếu train không ổn định thì quay về hướng A (ablation).
 
 ---
 
@@ -179,23 +179,23 @@ gia như paper (không có người, không có IRB, không có kinh phí).
 
 ---
 
-## 7. Cập nhật sau merge Tracks A–G (23/11/2026)
+## 7. Cập nhật sau đợt kiểm chứng protocol bổ sung (23/11/2026; MicroRTS 500 episode 01/12/2026)
 
-Đối chiếu kế hoạch §1–§3 với kết quả đã merge (chi tiết:
-`muc3/track-*/`, tóm tắt: `README.md` mục "Bổ sung Mục 3 — Tracks
-A–G", `SO-SANH-TAC-GIA-VS-NHOM.md` §11):
+Đối chiếu kế hoạch §1–§3 với kết quả đã merge (chi tiết: các thư mục
+theo môi trường dưới `muc3/`; tóm tắt: `README.md` mục "Bổ sung Mục
+3", `SO-SANH-TAC-GIA-VS-NHOM.md` §10):
 
 | Hạng mục kế hoạch | Trạng thái sau merge |
 |---|---|
-| §1 Nội dung 50% — số chạy thật ở §3 | **Đã có:** CartPole đa seed 91,69% ± 0,15pp; LunarLander 200-ep 83,11% / 82,69%; PongDuel GROUP-DEFINED 92,51%; MicroRTS 500-ep 22 cạnh (200-ep: 24 cạnh; fidelity protocol vẫn không đo được, đã chẩn đoán) |
+| §1 Nội dung 50% — số chạy thật ở §3 | **Đã có:** CartPole 91,62% / 91,50% (split đúng protocol notebook: 92,86% / 92,70%); LunarLander 200-ep 83,11% / 82,69%; PongDuel fidelity không đo được (tập valid rỗng) — bỏ qua; MicroRTS 500-ep 22 cạnh (200-ep: 24 cạnh; fidelity protocol vẫn không đo được, đã chẩn đoán) |
 | §1 Nội dung — vì sao CartPole thua DT | Giữ nguyên phân tích (paper 91,4% vs 94,1%) |
-| §1 Nội dung — tốc độ học cấu trúc | Đã đo wall-clock thật + timing 5 lần (Track A); kết luận giữ nguyên: số Table 1 là timer mô phỏng, không so trực tiếp được |
+| §1 Nội dung — tốc độ học cấu trúc | Đã đo wall-clock thật; kết luận giữ nguyên: số Table 1 là timer mô phỏng, không so trực tiếp được |
 | §1 Nội dung — 8 chuyên gia 8/8 vs 4/8 | Không đổi (không làm expert study) |
 | §1 Nội dung — 1 mở rộng làm được (§4) | Không làm mở rộng — repo chỉ giữ tái lập (Mục 3); §4 là kế hoạch lịch sử 11/11 |
-| §2 Thực nghiệm 20% — chạy thật 3 môi trường gym | **Đã chạy xong + bổ sung:** LL 200 ep, MicroRTS 500 ep (200 ep trước đó), đa seed, split fix, timing 5 lần |
+| §2 Thực nghiệm 20% — chạy thật 3 môi trường gym | **Đã chạy xong + bổ sung:** LL 200 ep, MicroRTS 500 ep (200 ep trước đó), sửa split CartPole |
 | §2 Thực nghiệm — MicroRTS | Đã chạy 500 episode (đúng protocol tác giả xác nhận qua email 30/11/2026; 200-ep trước đó đúng paper §5.1); fidelity protocol vẫn không đo được — ghi rõ là giới hạn, không giấu |
 | §3 — "Không làm MicroRTS" | **Đã thay đổi:** MicroRTS đã chạy được 500 episode + dashboard sửa xong (nhóm 2–3); chỉ fidelity protocol là không đo được |
-| §4 A — Ablation + ổn định | Đã làm một phần bằng BART thật: đa seed (Track A), sensitivity ATE/CI (Track G, diagnostic) — chưa có ablation theo số episode |
+| §4 A — Ablation + ổn định | Chưa làm ablation theo số episode; phần kiểm chứng protocol đã làm: sửa split, dedup, kiểm chứng gap còn lại |
 | §4 B — Sửa bug + counterfactual | Counterfactual đã chạy 25/25 (nhóm 2); bug `counterfactual()` đã sửa bằng patch |
 
 ---

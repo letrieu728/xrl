@@ -31,9 +31,8 @@ dashboard nhóm 2: `muc3/dashboard-fix.patch`. Patch sửa
    gọi đó là "expert study" là sai; §6 của paper là đánh giá định tính
    (rating của chuyên gia), còn Table 1 đo dự đoán hành vi. Nhóm 2 đã
    thử đo fidelity theo đúng định nghĩa này — kết quả ở §9: không đo
-   được theo đúng protocol của notebook (tập valid rỗng), và bản
-   không-lọc (ghi rõ là lệch protocol) cho kết quả thấp hơn nhiều so
-   với paper.
+   được theo đúng protocol của notebook (tập valid rỗng); bản
+   bỏ-lọc-valid (lệch protocol) không được trình bày như fidelity.
 3. Hai blocker §6 của bước 3 đã được xử lý ở nhóm 2: route
    `/get_board_state` đã sửa → 200; thư mục `data/` đã tự sinh từ dữ
    liệu nhóm 2 → `/compute_global_causal` → 200. Route
@@ -302,7 +301,7 @@ học chạy được đầu-cuối**, không phải bản sao kết quả của
   torch 2.5.1+cpu (thay torch 1.8.0 trong requirements 2021 — không cài
   được trên Python 3.12), JPype1 1.7.1, numpy 1.26.4, pandas 2.1.4,
   scikit-learn 1.5.2, Flask 2.2.2, rpy2 3.5.17, dice-ml 0.7.2 (dùng ở
-  fallback, xem `muc3/counterfactual-thu-nghiem.md`).
+  phần counterfactual, xem `muc3/counterfactual-thu-nghiem.md`).
 - Shim **ngoài code tác giả** (trong venv/script chạy, đều ghi rõ lý do):
   1. `gym` 0.21.0: vá 1 chuỗi specifier `opencv-python>=3.` → `>=3.0`
      trong bản copy sdist để `pip` build được; vá `registration.py`
@@ -340,10 +339,10 @@ học chạy được đầu-cuối**, không phải bản sao kết quả của
 4. Không đối chiếu được con số Table 1 (86,0%/85,9%) của paper từ code
    này: paper không cho mã hóa action cho MicroRTS, code repo không có
    cột action; bản đo tương tự của nhóm 2 (§9) cho thấy theo đúng
-   protocol notebook thì tập valid rỗng, còn bản không-lọc thì mô hình
-   nhân quả kém xa baseline đa số. Nhóm 3a đã chẩn đoán tới cấp cơ chế
+   protocol notebook thì tập valid rỗng. Nhóm 3a đã chẩn đoán tới cấp cơ chế
    (§9.5) và xác nhận không có cách sửa cấu hình nào cho tập valid khác
-   rỗng. Con số của paper không tái tạo được từ repo.
+   rỗng. Fidelity MicroRTS bị bỏ qua theo đúng protocol. Con số của
+   paper không tái tạo được từ repo.
 5. Expert study (§6 của paper) vẫn chưa làm: cần người đánh giá thật,
    không có trong phạm vi nhóm 2.
 
@@ -377,8 +376,8 @@ reseed `random`/`numpy`/`torch` sau import; seed được lưu trong mỗi file
 `.npz`. Đã kiểm chứng seed 1000 cho episode khác hẳn dãy seed-5
 (`seedtest.npz`, loại khỏi dữ liệu gộp).
 
-Chạy theo 10 batch × 10 episode, id episode 2–101 (id 0–1 dành cho pilot
-đã loại). VM restart giữa chừng (khoảng 07:55Z) giết batch07 khi mới
+Chạy theo 10 batch × 10 episode, id episode 2–101 (id 0–1 dành cho đợt
+thử đã loại). VM restart giữa chừng (khoảng 07:55Z) giết batch07 khi mới
 xong 3 episode chưa lưu file; batch07 được chạy lại toàn bộ với cùng
 seed/start-ep, 70 episode của batch00–06 còn nguyên. Sau restart, Java/R
 bị xóa và được khôi phục bằng apt replay của hệ thống; `dbarts` 0.9.34
@@ -458,6 +457,11 @@ thời gian BART đo được (498,3 s / 13 lượt fit, ~38 s/lượt) lớn h�
 trăm lần. Báo cáo này chỉ ghi thời gian đo được, không khẳng định khớp
 paper.
 
+**Lưu ý:** đồ thị 100-episode ở mục này là đồ thị của đợt chạy đầu
+(dùng cho dashboard §10 và chẩn đoán §9.5). Số chính của MicroRTS là
+đồ thị 200-episode (paper §5.1) và 500-episode (protocol tác giả) —
+xem §13.
+
 ## 9. Nhóm 2 — Fidelity MicroRTS: đo thử và kết quả âm tính (2a)
 
 ### 9.1. Vì sao không thể sao chép đúng Table 1
@@ -504,35 +508,16 @@ Kết luận: **theo đúng protocol notebook, fidelity MicroRTS không đo
 hóa mới là bản chuẩn. File chạy đầu được giữ lại làm vết kiểm toán:
 `fidelity_v1_rawquery.json`.)
 
-### 9.3. Bản không-lọc (lệch protocol, ghi rõ): mô hình nhân quả thua xa
+### 9.3. Bản bỏ-lọc-valid (lệch protocol): không trình bày như fidelity
 
-Để vẫn có con số tham khảo, nhóm 2 chạy cùng cấu trúc đánh giá trên
-**toàn bộ** hàng ứng viên, không lọc valid — lệch protocol notebook,
-ghi rõ trong file `fidelity_nofilter.json` (`valid_mode: nofilter`).
-Với chỉ 1 cause, trọng số ITE suy biến: "BART" ở đây thực chất là một
-BART hồi quy duy nhất trên [cause + covariates], dự đoán làm tròn tới
-mã action gần nhất. Chia 60/40, `random_state=10`:
-
-| Construction | Tập test | Majority | DT acc / F1w | LM acc / F1w | BART acc / F1w |
-|---|---|---:|---:|---:|---:|
-| A: dự đoán label_{t+1} từ [state_t, label_t] | 1.133 | 64,25% | 52,07% / 52,02% | 63,64% / 53,33% | **25,15% / 27,62%** |
-| B: dự đoán label_t từ state_t | 1.280 | 62,03% | 57,19% / 56,64% | 64,06% / 56,97% | **30,86% / 32,57%** |
-
-BART thua cả baseline đa số: dự đoán hồi quy dồn quanh giá trị trung
-bình (~0,95, khoảng −0,08–1,97 ở construction A, đã kiểm chứng độc lập),
-làm tròn chỉ ra 0/1/2 và không bao giờ dự đoán nhãn 4 (produce, ~20%
-tập test). LM/DT cũng chỉ ngang baseline đa số. Cảnh báo: LR của
-sklearn không hội tụ trong 1.000 vòng lặp ở cả hai construction (ghi
-trong log) — số LM là số chạy được như vậy, theo đúng cấu trúc notebook
-(dùng đặc trưng thô, không chuẩn hóa). F1 macro (thêm, không phải của
-paper): A — DT 19,21%, LM 15,63%, BART 10,57%; B — DT 23,32%,
-LM 21,14%, BART 12,93%.
-
-Đọc đúng kết quả này: với mã hóa action thô (loại action phổ biến nhất
-của unit) và 13 số đếm state thô, **mô hình nhân quả của tác giả không
-dự đoán được hành vi của PPO** — khác hẳn 86,0%/85,9% của paper. Khoảng
-cách này có thể do mã hóa action của tác giả khác (không công bố), do
-quy mô dữ liệu, hoặc do cả hai; báo cáo này không suy đoán thêm.
+Nhóm 2 đã chạy thử cùng cấu trúc đánh giá trên **toàn bộ** hàng ứng
+viên, không lọc valid — lệch protocol notebook. Với chỉ 1 cause, trọng
+số ITE suy biến: "BART" ở đó thực chất là một BART hồi quy duy nhất
+trên [cause + covariates], dự đoán dồn quanh giá trị trung bình, làm
+tròn chỉ ra 0/1/2 và không bao giờ dự đoán nhãn 4 (produce). Các số
+của bản bỏ-lọc-valid **không được trình bày như fidelity** và không
+trích ở đây — fidelity MicroRTS bị bỏ qua theo đúng protocol. Chẩn
+đoán cơ chế: §9.5.
 
 ### 9.4. Mọi lệch protocol (tóm tắt)
 
@@ -541,7 +526,7 @@ quy mô dữ liệu, hoặc do cả hai; báo cáo này không suy đoán thêm.
    §5.1 nhưng không giống hệt (paper lọc theo "action xuất hiện dưới
    dạng biến nội sinh" trong đồ thị đã học).
 3. Ngưỡng nhị phân 0,5 của notebook → làm tròn tới mã gần nhất (đa lớp).
-4. Bản §9.3 bỏ lọc valid (lệch lớn nhất, ghi rõ trong tên file + JSON).
+4. Bản §9.3 bỏ lọc valid (lệch lớn nhất — không trình bày như fidelity).
 5. Dữ liệu 100 episode, không phải ~500 của tác giả.
 6. Checkpoint PPO là bản công khai seed-3 (§2), không chứng minh được
    giống byte bản của tác giả.
@@ -575,17 +560,16 @@ treatments, scaling, ngưỡng, số mẫu từng bước) trên đúng BART act
    MicroRTS). Ngưỡng `>1` của nhóm 2 khớp notebook; không có lỗi
    ngưỡng, lỗi cột action, hay thiếu bước.
 3. **Tín hiệu yếu là thật.** BART action khớp kém trên 2.832 cặp
-   (R² = 0,107; accuracy làm tròn 26,9%, thua baseline đa số 65,3%);
-   cây quyết định rẻ tiền cũng thua đa số (52,1% so với 64,3%). Học
-   lại BART action trên cùng dữ liệu với seed 1 hoặc với biến thể gym
-   (1 scaler, chia 70/30) cho **0 cause** — yếu hơn, không mạnh hơn.
+   (R² = 0,107; accuracy làm tròn 26,9%, thua baseline đa số 65,3%).
+   Học lại BART action trên cùng dữ liệu với seed 1 hoặc với biến thể
+   gym (1 scaler, chia 70/30) cho **0 cause** — yếu hơn, không mạnh hơn.
 4. **Không sửa.** Không nới ngưỡng, không đổi seed để ép số, không
-   đổi protocol. Bản không-lọc (§9.3) được giữ nguyên, với lưu ý bổ
-   sung từ chẩn đoán: 1.004/1.133 (A) và 1.135/1.280 (B) hàng test rơi
-   vào nhánh fallback không trọng số ITE, nên số "BART" không-lọc
-   không được đọc như hiệu năng mô hình nhân quả. Hướng duy nhất có cơ
-   sở (thu thêm dữ liệu ~500 episode) vượt phạm vi bước này và không
-   đảm bảo cho ≥2 cause — chưa thử, không khẳng định.
+   đổi protocol. Bản bỏ-lọc-valid (§9.3) không trình bày như fidelity,
+   với lưu ý bổ sung từ chẩn đoán: 1.004/1.133 (A) và 1.135/1.280 (B)
+   hàng test rơi vào nhánh trung bình không trọng số ITE, nên số "BART"
+   của bản đó không được đọc như hiệu năng mô hình nhân quả. Cập nhật:
+   hướng thu thêm dữ liệu đã được thử ở 200 và 500 episode — tập valid
+   vẫn rỗng (xem §13).
 
 ## 10. Nhóm 2 — Sửa 2 route dashboard + sinh thư mục `data/` (2b)
 
@@ -739,25 +723,23 @@ Nhóm 3a đã chạy GES trên dữ liệu MicroRTS ngày 12/11/2026. Toàn bộ
 quả GES (kết quả, script, file `ges.json`) đã gỡ khỏi repo ngày
 16/11/2026 cùng hướng mở rộng cũ; nội dung còn trong lịch sử git.
 
-## 13. Tiếp nối Track C — 200 episode (23/11/2026) và 500 episode (01/12/2026)
+## 13. Tiếp nối — 200 episode (23/11/2026) và 500 episode (01/12/2026)
 
 Báo cáo này dừng ở dữ liệu 100 episode (nhóm 2–3a). Hai vòng tiếp nối
-của Track C được ghi ở file riêng, không ghi đè số trên:
+được ghi ở file riêng, không ghi đè số trên:
 
-- **200 episode (Track C, 23/11/2026):** 10.001 transition, đồ thị 24
-  cạnh (nguyên nhân duy nhất của action là chính `action`), dedup §4.1
-  loại 0 dòng, tập valid theo protocol notebook vẫn rỗng (0/5.832
-  construction A, 0/6.562 construction B), fallback GROUP-DEFINED
-  (nofilter, construction A) BART 26,75% / 29,38% wF1, thua majority
-  63,27%. Chi tiết: `muc3/track-c-microrts/results/TRACK-C-REPORT-200EP.md`.
-- **500 episode (Track C vòng 3, 01/12/2026):** mở rộng lên đúng protocol
-  500-ep của tác giả (xác nhận qua email 30/11/2026: chạy agent đã train
-  500 episode, ghi các strategy state duy nhất). 25.158 transition, đồ
-  thị **22 cạnh** (nguyên nhân duy nhất của action là `timestep`),
-  Jaccard 0,353 so với đồ thị 200-ep, dedup loại 0 dòng, tập valid vẫn
-  **rỗng** (0/14.866 construction A, 0/16.665 construction B) — vấn đề
-  là cấu trúc, không phải cỡ mẫu; fallback GROUP-DEFINED (nofilter,
-  construction A) BART **24,94% / 27,51%** wF1, thua majority 64,02%.
+- **200 episode (23/11/2026, đúng paper §5.1):** 10.001 transition, đồ
+  thị 24 cạnh (nguyên nhân duy nhất của action là chính `action`),
+  dedup §4.1 loại 0 dòng, tập valid theo protocol notebook vẫn rỗng
+  (0/5.832 construction A, 0/6.562 construction B) — fidelity bỏ qua.
+  Chi tiết: `muc3/microrts/results/BAO-CAO-MICRORTS-200EP.md`.
+- **500 episode (01/12/2026, đúng protocol của tác giả):** mở rộng lên
+  đúng protocol 500-ep của tác giả (xác nhận qua email 30/11/2026: chạy
+  agent đã train 500 episode, ghi các strategy state duy nhất). 25.158
+  transition, đồ thị **22 cạnh** (nguyên nhân duy nhất của action là
+  `timestep`), Jaccard 0,353 so với đồ thị 200-ep, dedup loại 0 dòng,
+  tập valid vẫn **rỗng** (0/14.866 construction A, 0/16.665 construction
+  B) — vấn đề là cấu trúc, không phải cỡ mẫu; fidelity bỏ qua.
   Checkpoint `agent-3.pt` đã xác minh trùng byte với bản tác giả gửi qua
   email (SHA-256 `ad21e903…60db`, kiểm chứng 01/12/2026). Chi tiết:
-  `muc3/track-c-microrts/results/TRACK-C-REPORT-500EP.md`.
+  `muc3/microrts/results/BAO-CAO-MICRORTS-500EP.md`.

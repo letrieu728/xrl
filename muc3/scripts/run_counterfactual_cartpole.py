@@ -1,4 +1,4 @@
-"""Fallback B: CartPole counterfactuals with the FIXED XRL class.
+"""CartPole counterfactuals with the FIXED XRL class.
 
 Setup (matches Muc 3 / author CartPole notebook exactly):
 - env: gym CartPole-v0, seed 99 (env.seed + np.random.seed)
@@ -106,7 +106,7 @@ def main():
     with open("/home/hatch/workspace/step3-scratch/counterfactual_result.json", "w") as f:
         json.dump(out, f, indent=2)
     cf_df.to_csv("/home/hatch/workspace/step3-scratch/counterfactual_result.csv", index=False)
-    print("saved counterfactual_result.json/.csv; FALLBACK DONE", flush=True)
+    print("saved counterfactual_result.json/.csv; DONE", flush=True)
 
 if __name__ == "__main__":
     main()

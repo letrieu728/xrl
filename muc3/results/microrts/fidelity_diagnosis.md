@@ -29,9 +29,8 @@ sửa được bằng cấu hình, scale hay ngưỡng.** Bằng chứng quyết
    được từ state + action hiện tại với biểu diễn này.
 
 **Không áp dụng "sửa" nào, không nới ngưỡng, không đổi seed để ép số.**
-Bản không-lọc (`fidelity_nofilter.json`) được giữ nguyên kèm giải thích
-(§6): nó cũng bị chi phối bởi cùng một tín hiệu cục bộ rỗng (đa số hàng
-test rơi vào nhánh fallback không trọng số).
+Fidelity MicroRTS theo đúng protocol không đo được — bị bỏ qua, không
+thay bằng số tự định nghĩa (§7).
 
 Số liệu máy-đọc được: `fidelity_diagnosis.json` (cùng thư mục).
 Script chẩn đoán: `muc3/scripts/fidelity_diagnosis_g3a.py`,
@@ -153,18 +152,13 @@ hậu nghiệm thật (hàng 0: các giá trị đầu 0,20 / 0,12 / 0,27 / 0,15
 0,50), và `predict` hoạt động — mô hình đã lưu không bị hỏng do
 unpickle.
 
-## 5. Tín hiệu action yếu: BART khớp kém, baseline rẻ tiền cũng thua đa số
+## 5. Tín hiệu action yếu: BART khớp kém
 
 - BART action (dự đoán trên 2.832 cặp, không gian scaler train):
   R² = 0,107; tương quan = 0,329; accuracy sau làm tròn = 26,9% so với
   baseline đa số 65,3%. Dự đoán dồn quanh trung bình (trung bình 0,94,
   độ lệch chuẩn 0,46, khoảng −0,09–1,94) trong khi nhãn đích có độ lệch
   chuẩn 1,57 — mô hình không bao giờ dự đoán được nhãn 4 (produce).
-- Cây quyết định rẻ tiền trên construction A (đặc trưng thô, chia 60/40
-  seed 10): accuracy 52,1% so với đa số 64,3%. Độ quan trọng đặc trưng
-  cao nhất là `timestep` (0,464), rồi `worker1` (0,143) — nhưng liên
-  quan dự đoán không đồng nghĩa với hiệu ứng điều trị dị biệt có ý
-  nghĩa: cây HTE của `timestep` không có cụm nào có ý nghĩa (§2).
 - Các cột state phần lớn là số đếm thưa, nhiều giá trị 0 (vd `light1`
   0 ở 3.879/4.924 hàng; `light2` hằng 0 ở mọi hàng); `heavy2` nhị phân
   (1 ở 1.790/4.924 hàng). Với biểu diễn này, nhãn action tiếp theo gần
@@ -186,33 +180,26 @@ Cả hai biến thể đều cho 0 cụm HTE có ý nghĩa ở **mọi** cột. 
 không có biến thể nào cho ≥2 cause. Đổi seed để tìm ≥2 cause sẽ là
 săn số (fishing), không phải sửa lỗi — không làm.
 
-## 7. Hệ quả cho bản không-lọc (giữ lại, kèm giải thích)
+## 7. Hệ quả: fidelity bị bỏ qua theo đúng protocol
 
-Bản `fidelity_nofilter.json` bỏ lọc valid và chạy trên toàn bộ hàng.
-Vì tín hiệu cục bộ rỗng, vòng gộp ITE của nó rơi vào nhánh fallback
-(trung bình không trọng số) ở **1.004/1.133** hàng test (A) và
-**1.135/1.280** hàng test (B) — tức ~89% dự đoán "BART" không dùng
-trọng số nhân quả nào. Các số BART không-lọc (A: acc 25,15% / F1w
-27,62%; B: acc 30,86% / F1w 32,57%) vì vậy không được đọc như hiệu năng
-của mô hình nhân quả; chúng chủ yếu phản ánh một hồi quy BART duy nhất
-dồn quanh trung bình. LM/DT trong cùng bản cũng chỉ ngang baseline đa
-số (xem §9.3 của báo cáo MicroRTS). **Giữ bản không-lọc làm vết kiểm
-toán, không trình bày nó như fidelity đúng protocol.**
+Vì tín hiệu cục bộ rỗng, mọi biến thể bỏ-lọc-valid đều cho dự đoán
+"BART" không dùng trọng số nhân quả nào ở ~89% hàng test (vòng gộp ITE
+rơi vào nhánh trung bình không trọng số ở 1.004/1.133 hàng test (A) và
+1.135/1.280 hàng test (B)). Các số bỏ-lọc vì vậy không được đọc như
+hiệu năng của mô hình nhân quả và **không được trình bày như fidelity**
+— fidelity MicroRTS theo đúng protocol không đo được, bị bỏ qua.
 
 ## 8. Những gì đã thử và chưa thử
 
 Đã thử (bằng chứng ở trên + `fidelity_diagnosis.json`): kiểm tra cây
 HTE từng cột; 3 cách scaling; đối chứng `worker1`; kiểm tra ngưỡng
 `>1` khớp notebook; kiểm tra mô hình unpickle (`predict`/`ITE` chạy
-thật); học lại với seed khác và biến thể gym; đo độ khớp BART và probe
-cây quyết định.
+thật); học lại với seed khác và biến thể gym; đo độ khớp BART.
 
-Chưa thử và không thử trong phạm vi này: thu thêm dữ liệu (~500 episode
-như quy mô tên file tác giả gợi ý, ước ~5,5 giờ rollout) — đó là hướng
-duy nhất có cơ sở để tăng lực thống kê của kiểm định HTE, nhưng vượt
-giới hạn 2–3 giờ của bước này và không đảm bảo cho ≥2 cause; mã hóa
-action khác (paper không công bố) — sẽ là một thí nghiệm mới, không
-phải sửa lỗi.
+Chưa thử trong phạm vi này: thu thêm dữ liệu (cập nhật 01/12/2026: đã
+thu đủ 500 episode theo protocol tác giả — tập valid vẫn rỗng, xem
+`muc3/microrts/results/BAO-CAO-MICRORTS-500EP.md`); mã hóa action khác
+(paper không công bố) — sẽ là một thí nghiệm mới, không phải sửa lỗi.
 
 ## 9. Kết luận
 
@@ -220,5 +207,5 @@ Tập valid rỗng là **kết quả thật của dữ liệu và của máy HTE
 giả**, đã được giải thích tới cấp cơ chế (1 cause toàn cục → tối đa 1
 flag cục bộ → ngưỡng >1 không đạt được) và đã được kiểm tra là bền vững
 trước scaling, ngưỡng, và biến thể protocol (các biến thể còn cho ít
-cause hơn). **Không có sửa chữa nào được áp dụng cho fidelity.** Cập
-nhật báo cáo: §9.5 của `muc3/microRTS-thu-nghiem.md`.
+cause hơn). **Không có sửa chữa nào được áp dụng cho fidelity** —
+fidelity MicroRTS bị bỏ qua theo đúng protocol.

@@ -1,0 +1,132 @@
+{
+  "environment": "CartPole-v0",
+  "task": "features at t (including action at t) -> action at t+1",
+  "features": [
+    "cart_position",
+    "cart_velocity",
+    "pole_angle",
+    "pole_velocity",
+    "push"
+  ],
+  "split": {
+    "test_size": 0.4,
+    "random_state": 10,
+    "stratify": false,
+    "label": "unstratified"
+  },
+  "n_eval": 6091,
+  "n_train": 3654,
+  "n_test": 2437,
+  "train_label_counts": {
+    "0": 1872,
+    "1": 1782
+  },
+  "test_label_counts": {
+    "0": 1244,
+    "1": 1193
+  },
+  "valid_steps": {
+    "candidates": 6114,
+    "used": 6091,
+    "source": "mask file bart_fidelity_unstratified_predictions.npz (6091/6114 candidates)",
+    "bart_valid_count": 6091
+  },
+  "models": {
+    "logistic_regression": {
+      "class": "LogisticRegression",
+      "random_state": 1
+    },
+    "decision_tree": {
+      "class": "DecisionTreeClassifier",
+      "random_state": 1
+    }
+  },
+  "logistic_regression": {
+    "accuracy": 0.906442347148133,
+    "f1_weighted": 0.9064304297790416,
+    "f1_macro": 0.9063797809604044,
+    "per_class": [
+      {
+        "label": 0,
+        "precision": 0.9044585987261147,
+        "recall": 0.9131832797427653,
+        "f1": 0.9088,
+        "support": 1244
+      },
+      {
+        "label": 1,
+        "precision": 0.9085520745131245,
+        "recall": 0.8994132439228835,
+        "f1": 0.9039595619208087,
+        "support": 1193
+      }
+    ],
+    "warnings": [],
+    "f1_binary": 0.9039595619208087,
+    "n_iter": [
+      26
+    ],
+    "max_iter": 100
+  },
+  "decision_tree": {
+    "accuracy": 0.9544521953221173,
+    "f1_weighted": 0.9544343833241695,
+    "f1_macro": 0.9544030587760547,
+    "per_class": [
+      {
+        "label": 0,
+        "precision": 0.9450117831893166,
+        "recall": 0.9670418006430869,
+        "f1": 0.9558998808104887,
+        "support": 1244
+      },
+      {
+        "label": 1,
+        "precision": 0.9647766323024055,
+        "recall": 0.9413243922883487,
+        "f1": 0.9529062367416207,
+        "support": 1193
+      }
+    ],
+    "warnings": [],
+    "f1_binary": 0.9529062367416207
+  },
+  "replay": {
+    "path": "/home/hatch/workspace/xrl-audit/repo/muc3/results/cartpole/replay.npz",
+    "sha256": "da5e73d17dc3ce749273e7c7f75a2b42f9183b63ed6c4f8f8a7c756a5fa89f09",
+    "bytes": 219083,
+    "keys": {
+      "states": {
+        "shape": [
+          6115,
+          4
+        ],
+        "dtype": "float64"
+      },
+      "actions": {
+        "shape": [
+          6115
+        ],
+        "dtype": "float64"
+      },
+      "rewards": {
+        "shape": [
+          6115
+        ],
+        "dtype": "float64"
+      },
+      "next_states": {
+        "shape": [
+          6115,
+          4
+        ],
+        "dtype": "float64"
+      }
+    },
+    "transitions": 6115
+  },
+  "environment_versions": {
+    "scikit_learn": "1.5.2",
+    "numpy": "1.26.4"
+  }
+}

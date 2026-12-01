@@ -1,4 +1,4 @@
-# Bước 3 (fallback) + Nhóm 2 — Sửa và chạy `XRL.counterfactual` cho CartPole và LunarLander
+# Sửa và chạy `XRL.counterfactual` cho CartPole và LunarLander (nhóm 2)
 
 > Ghi chú 16/11/2026: file này chuyển từ thư mục cũ sang `muc3/` cùng
 > hướng mở rộng cũ bị gỡ; nội dung heuristic/PD giữ nguyên, mọi đường
@@ -15,17 +15,13 @@ patch đa lớp = đúng bản copy đang chạy). Log đầy đủ bước 3:
 Kết quả bước 3: `muc3/counterfactual_result.json` + `.csv`. Script chạy
 bước 3: `muc3/scripts/run_counterfactual_cartpole.py`.
 
-## Vị trí của fallback này — đọc trước
+## Vị trí của phần này — đọc trước
 
-Theo kế hoạch, fallback **chỉ** chuyển sang nếu phần MicroRTS tắc ở
-checkpoint/data. Thực tế MicroRTS **không tắc** (xem
-`muc3/microRTS-thu-nghiem.md`: checkpoint tìm được, env chạy, dashboard
-trả trang, đồ thị học được). Fallback dưới đây vì vậy **không phải
-phương án thay thế bắt buộc** — nó được thực hiện thêm để kiểm chứng
-lỗi `counterfactual()` đã biết từ lần chấm trước, vì lỗi đó nằm trong
-code gốc và chưa từng được chạy thử. Mọi kết quả dưới đây đều là của
-**code đã sửa**, không phải code gốc chạy được — code gốc sập 100% khi
-gọi `counterfactual()` (xem §1).
+Phần này được thực hiện thêm để kiểm chứng lỗi `counterfactual()` đã
+biết từ lần chấm trước, vì lỗi đó nằm trong code gốc và chưa từng được
+chạy thử. Mọi kết quả dưới đây đều là của **code đã sửa**, không phải
+code gốc chạy được — code gốc sập 100% khi gọi `counterfactual()`
+(xem §1).
 
 ## 1. Lỗi trong code gốc (kiểm chứng bằng đọc code)
 

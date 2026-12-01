@@ -1,0 +1,54 @@
+{
+  "valid_mode": "notebook",
+  "queries_scaled_with": "scaler_action.pkl on num_cols_action",
+  "n_transitions": 25158,
+  "episodes": 500,
+  "n_acted_transitions": 16665,
+  "action_label_dist_all": {
+    "-1": 8493,
+    "0": 10235,
+    "1": 2860,
+    "2": 43,
+    "3": 14,
+    "4": 3501,
+    "5": 12
+  },
+  "action_target_status": "ok",
+  "global_causes_action": [
+    "timestep"
+  ],
+  "num_cols_action": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    8,
+    11,
+    12,
+    13
+  ],
+  "construction_A": {
+    "construction": "A_next_action_notebook_style",
+    "n_candidate": 14866,
+    "valid_mode": "notebook",
+    "screen_time_s": 1.1,
+    "n_valid_notebook_filter": 0,
+    "valid_fraction_notebook_filter": 0.0,
+    "n_valid": 0,
+    "valid_fraction": 0.0,
+    "error": "too few valid rows for a 60/40 split"
+  },
+  "construction_B": {
+    "construction": "B_same_row_state_to_action",
+    "n_candidate": 16665,
+    "valid_mode": "notebook",
+    "screen_time_s": 1.2,
+    "n_valid_notebook_filter": 0,
+    "valid_fraction_notebook_filter": 0.0,
+    "n_valid": 0,
+    "valid_fraction": 0.0,
+    "error": "too few valid rows for a 60/40 split"
+  }
+}

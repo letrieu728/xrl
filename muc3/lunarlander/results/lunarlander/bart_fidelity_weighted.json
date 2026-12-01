@@ -1,0 +1,315 @@
+{
+  "environment": "LunarLander-v2",
+  "method": "predictions reconstructed from the saved per-action local-BART weighted-treatment score checkpoints (no BART refit); aggregation identical to lunarlander_fidelity_aggregate.py",
+  "data_source": "200-episode replay.npz (seed 99, PD controller, 50141 transitions) and this run's fidelity_scores checkpoints; BART was NOT rerun for these numbers",
+  "paper_metric": "weighted F1 for multiclass (arXiv:2610.42028v1, section 5.2)",
+  "valid_local_action_samples": 50140,
+  "test_samples": 20056,
+  "split": "valid = any action SCM with >1 non-self local cause (all 7,381 candidates kept); train_test_split(test_size=0.4, random_state=10, stratify=labels) -- author notebook cell 15",
+  "metrics": {
+    "accuracy": 0.831122856003191,
+    "f1_macro": 0.7279780994019408,
+    "f1_weighted": 0.8269282907633072,
+    "per_class": [
+      {
+        "action": "do_nothing",
+        "label": 0,
+        "precision": 0.8817225444892342,
+        "recall": 0.8730529595015576,
+        "f1": 0.8773663356650198,
+        "support": 10272
+      },
+      {
+        "action": "fire_left_engine",
+        "label": 1,
+        "precision": 0.8016759776536313,
+        "recall": 0.5246800731261426,
+        "f1": 0.6342541436464089,
+        "support": 1094
+      },
+      {
+        "action": "fire_main_engine",
+        "label": 2,
+        "precision": 0.7756574354200605,
+        "recall": 0.8681948424068768,
+        "f1": 0.8193215339233039,
+        "support": 7678
+      },
+      {
+        "action": "fire_right_engine",
+        "label": 3,
+        "precision": 0.8017391304347826,
+        "recall": 0.45553359683794464,
+        "f1": 0.5809703843730308,
+        "support": 1012
+      }
+    ],
+    "confusion_matrix": [
+      [
+        8968,
+        72,
+        1170,
+        62
+      ],
+      [
+        148,
+        574,
+        372,
+        0
+      ],
+      [
+        891,
+        69,
+        6666,
+        52
+      ],
+      [
+        164,
+        1,
+        386,
+        461
+      ]
+    ],
+    "confusion_matrix_rows_true_cols_pred": [
+      "do_nothing",
+      "fire_left_engine",
+      "fire_main_engine",
+      "fire_right_engine"
+    ],
+    "test_label_counts": {
+      "do_nothing": 10272,
+      "fire_left_engine": 1094,
+      "fire_main_engine": 7678,
+      "fire_right_engine": 1012
+    },
+    "test_priors_used_as_fallback": [
+      0.5121659353809334,
+      0.05454726765057838,
+      0.38282808137215796,
+      0.05045871559633028
+    ],
+    "zero_total_weight_rows_per_action": {
+      "do_nothing": 0,
+      "fire_left_engine": 0,
+      "fire_main_engine": 7,
+      "fire_right_engine": 268
+    },
+    "rows_with_any_zero_total_weight": 275
+  },
+  "verification_vs_stored_bart_fidelity_json": {
+    "stored_bart_fidelity_json": {
+      "accuracy": 0.831122856003191,
+      "f1_macro": 0.7279780994019408,
+      "valid_local_action_samples": 50140,
+      "test_samples": 20056
+    },
+    "accuracy_absolute_difference": 0.0,
+    "f1_macro_absolute_difference": 0.0,
+    "checkpoints_share_test_valid_labels": true
+  },
+  "split_reconstruction_check": {
+    "reconstructed_valid_matches_checkpoints": true,
+    "reconstructed_test_matches_checkpoints": true,
+    "valid_is_all_candidates": true,
+    "n_train": 30084,
+    "n_test": 20056
+  },
+  "prior_fallback_sensitivity": {
+    "notebook_train_priors": [
+      0.5121326951203298,
+      0.054580507911182026,
+      0.38282808137215796,
+      0.05045871559633028
+    ],
+    "predictions_changed_vs_test_priors": 0,
+    "accuracy_with_train_priors": 0.831122856003191,
+    "f1_macro_with_train_priors": 0.7279780994019408,
+    "f1_weighted_with_train_priors": 0.8269282907633072
+  },
+  "score_checkpoints": {
+    "do_nothing": {
+      "path": "muc3/results/lunarlander/fidelity_scores/action_8.npz",
+      "bytes": 393938,
+      "sha256": "3b1572d74422a0e1da50573527635373fb1a7288ed6a75c9e9b5f6f1409d7daa",
+      "keys": {
+        "score": [
+          20056
+        ],
+        "total_weight": [
+          20056
+        ],
+        "test_indices": [
+          20056
+        ],
+        "valid_indices": [
+          50140
+        ],
+        "action_next": [
+          20056
+        ]
+      },
+      "elapsed_seconds": 2110.197368174,
+      "global_causes": [
+        "y",
+        "vy",
+        "left_contact",
+        "right_contact",
+        "fire_left_engine",
+        "fire_main_engine"
+      ]
+    },
+    "fire_left_engine": {
+      "path": "muc3/results/lunarlander/fidelity_scores/action_9.npz",
+      "bytes": 384141,
+      "sha256": "b4a2e8d58c983b619a9529d9d7eadf0a2ea7981af1b6379d7d60f6db96dd137d",
+      "keys": {
+        "score": [
+          20056
+        ],
+        "total_weight": [
+          20056
+        ],
+        "test_indices": [
+          20056
+        ],
+        "valid_indices": [
+          50140
+        ],
+        "action_next": [
+          20056
+        ]
+      },
+      "elapsed_seconds": 2110.904743356,
+      "global_causes": [
+        "vx",
+        "vy",
+        "angle",
+        "angular_velocity",
+        "left_contact",
+        "right_contact",
+        "fire_main_engine"
+      ]
+    },
+    "fire_main_engine": {
+      "path": "muc3/results/lunarlander/fidelity_scores/action_10.npz",
+      "bytes": 387017,
+      "sha256": "bce52e3c16b25e56d32dd5f3ac76f60007c6376ed69151ae618dde41ca6f693a",
+      "keys": {
+        "score": [
+          20056
+        ],
+        "total_weight": [
+          20056
+        ],
+        "test_indices": [
+          20056
+        ],
+        "valid_indices": [
+          50140
+        ],
+        "action_next": [
+          20056
+        ]
+      },
+      "elapsed_seconds": 1433.301076749,
+      "global_causes": [
+        "x",
+        "y",
+        "vy",
+        "left_contact",
+        "right_contact"
+      ]
+    },
+    "fire_right_engine": {
+      "path": "muc3/results/lunarlander/fidelity_scores/action_11.npz",
+      "bytes": 373960,
+      "sha256": "7a43d071b11c21391eaaee49538a44fce1675651f738245aca48fd1674b5fc98",
+      "keys": {
+        "score": [
+          20056
+        ],
+        "total_weight": [
+          20056
+        ],
+        "test_indices": [
+          20056
+        ],
+        "valid_indices": [
+          50140
+        ],
+        "action_next": [
+          20056
+        ]
+      },
+      "elapsed_seconds": 1525.393822526,
+      "global_causes": [
+        "vx",
+        "vy",
+        "angle",
+        "angular_velocity",
+        "left_contact",
+        "right_contact",
+        "fire_main_engine"
+      ]
+    }
+  },
+  "replay_file": {
+    "path": "track-b-lunarlander-200ep/results/lunarlander/replay.npz",
+    "bytes": 3056548,
+    "sha256": "d3a0b83aabfb7556906df35ef5b32fbccec012b02660b7b8ffedab172bdd6430",
+    "transitions": 50141,
+    "keys": {
+      "states": [
+        50141,
+        8
+      ],
+      "actions": [
+        50141
+      ],
+      "rewards": [
+        50141
+      ],
+      "next_states": [
+        50141,
+        8
+      ]
+    }
+  },
+  "original_bart_runtime_seconds": {
+    "fidelity_masks": {
+      "per_action_seconds": [
+        438.0824782699999,
+        398.2554205770002,
+        753.308558188,
+        645.9392899699997
+      ],
+      "sum_seconds": 2235.5857470049996
+    },
+    "fidelity_scores": {
+      "per_action_seconds": [
+        2110.197368174,
+        2110.904743356,
+        1433.301076749,
+        1525.393822526
+      ],
+      "sum_seconds": 7179.797010804999
+    },
+    "total_seconds": 9415.382757809999
+  },
+  "bart_refit": false,
+  "caveat": "Weighted F1 belongs to the ORIGINAL BART run whose accuracy / macro-F1 are stored in bart_fidelity.json. A fresh BART rerun would give different numbers: the author path sets no seed (unseeded sample split in infer_causes_hte, unseeded dbarts fit), so cause sets and scores vary run to run.",
+  "script": "track-b-lunarlander-200ep/scripts/recompute_lunarlander_bart_weighted_f1.py (copy of muc3 script; only path/data_source strings adapted to this 200-ep run)",
+  "computed_at": "2026-11-21T23:40:10.882015+00:00",
+  "environment_versions": {
+    "python": "3.12.3",
+    "numpy": "1.26.4",
+    "scikit_learn": "1.5.2",
+    "r_dbarts": "not used by this script (no BART refit)"
+  },
+  "bart_environment_available": {
+    "used_by_this_script": false,
+    "rpy2": "3.5.17",
+    "r": "4.3.3",
+    "dbarts": "0.9.34"
+  }
+}

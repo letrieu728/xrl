@@ -70,9 +70,9 @@ Nói đúng như tác giả viết:
 ## 4. Thực nghiệm của nhóm — Mục 3 (3 phút)
 
 Phạm vi: **evaluation-only, không huấn luyện RL**. Repo tác giả không có code
-train agent; policy trong notebook là heuristic viết tay. Chạy theo thứ tự
-CartPole (200 episode) → LunarLander (30 episode, theo notebook đánh giá của
-tác giả) → PongDuel (200 episode), seed 99, CPU-only. Chi tiết:
+train agent; policy trong notebook là heuristic viết tay. Chạy CartPole
+(200 episode), LunarLander (200 episode theo §5.1) và PongDuel (200
+episode), seed 99, CPU-only. Chi tiết:
 `muc3/EXPERIMENT_REPORT.md`. MicroRTS đã chạy tối thiểu thật: sửa 22 chỗ
 import `stratvis` → `cxrl_microRTS` trong 8 file, lấy checkpoint PPO
 `agent-3.pt` công khai (SHA-256 `ad21e903…`, 5.433.185 tham số, không đưa
@@ -84,11 +84,10 @@ cạnh), dashboard Flask đã sửa xong **9 lượt kiểm tra trên 7 route đ
 200** (kể cả `/get_local_causal`, sửa ở nhóm 3 ngày 12/11/2026). Fidelity
 MicroRTS theo Table 1 vẫn chưa có — nhóm 3 đã chẩn đoán tới cấp cơ chế:
 tập valid rỗng là bản chất dữ liệu + cơ chế HTE, không sửa được bằng cấu
-hình; **mở rộng lên đúng 500 episode (Track C vòng 3, 01/12/2026) cũng
-không giải quyết được** — valid set vẫn rỗng (0/14.866 construction A,
-0/16.665 construction B), fallback GROUP-DEFINED BART 24,94% / 27,51%
-(200-ep: 26,75% / 29,38%). Chi tiết:
-`muc3/microRTS-thu-nghiem.md` + `muc3/track-c-microrts/results/TRACK-C-REPORT-500EP.md`.
+hình; **mở rộng lên đúng 500 episode (01/12/2026) cũng không giải
+quyết được** — tập valid vẫn rỗng (0/14.866 construction A, 0/16.665
+construction B), fidelity bỏ qua. Chi tiết:
+`muc3/microRTS-thu-nghiem.md` + `muc3/microrts/results/BAO-CAO-MICRORTS-500EP.md`.
 
 Số chốt của nhóm (accuracy / F1 so được với Table 1 — F1 nhị phân ở CartPole,
 weighted-F1 ở LunarLander/PongDuel; baseline CartPole đã sửa ngày 12/11/2026
@@ -97,44 +96,34 @@ theo đúng protocol notebook fidelity của tác giả):
 | Môi trường | BART | Logistic Regression | Decision Tree |
 |---|---|---|---|
 | CartPole | 91,62% / 91,50% | 89,62% / 89,26% | 93,83% / 93,64% |
-| LunarLander | **200 ep: 83,11% / weighted-F1 82,69%** (macro-F1 72,80%; 30-ep gốc: 82,80% / 81,52%) | 77,88% / macro-F1 63,99% (200 ep) | 82,08% / macro-F1 70,41% (200 ep) |
-| PongDuel | **GROUP-DEFINED 92,51% / 92,47% / 84,10%** (n_test=29.778; fidelity theo protocol paper không đo được) | — | — |
+| LunarLander | **200 ep: 83,11% / weighted-F1 82,69%** (macro-F1 72,80%) | — | — |
+| PongDuel | **Không đo được** (tập valid rỗng) — bỏ qua | — | — |
 
-CartPole bổ sung 23/11/2026 (Track A): đa seed (n=4) 91,69% ± 0,15pp /
-91,62% ± 0,11pp; split đúng protocol notebook 92,86% / 92,70%.
+CartPole bổ sung 23/11/2026: chạy lại trên split không phân tầng đúng
+protocol notebook cho 92,86% / 92,70%.
 
 Nói thẳng 3 caveat:
 
 - CartPole: Decision Tree thắng BART (93,83% so với 91,62%) — **giống paper**
   (94,1% so với 91,4%), không phải lỗi của nhóm.
-- LunarLander: weighted-F1 của BART đã khôi phục được đúng từ checkpoint
-  điểm từng action đã lưu: **81,52%** (30-ep gốc), kém paper (86,6%)
-  **−5,08 điểm %**, so được trực tiếp. (Cập nhật nhóm 1, 12/11/2026;
-  trước đó chỉ có macro-F1 64,10% và đã ghi là không so được.)
-  **Cập nhật 23/11/2026 (Track B): chạy 200 episode cho 82,69%,
-  gap còn −3,91 điểm %.**
-- PongDuel: số BART là **GROUP-DEFINED 92,51% / 92,47% / 84,10%**
-  (one-vs-rest BART, n_test=29.778; seed 42: 92,22% / 92,18% / 83,94%)
-  — **không so với 90,2%/90,7% của Table 1**. Fidelity theo protocol
-  paper không đo được (tập valid rỗng về mặt cấu trúc: 59.050 dòng 0
-  local cause / 15.394 dòng đúng 1 / 0 dòng >1). Số PROXY cũ (81,73%)
-  giữ làm lịch sử trong file gốc.
+- LunarLander: weighted-F1 của BART tính được từ checkpoint điểm từng
+  action đã lưu; ở quy mô 200 episode là **82,69%**, kém paper (86,6%)
+  **−3,91 điểm %**, so được trực tiếp, nguyên nhân chưa xác định.
+- PongDuel: fidelity theo protocol paper **không đo được** (tập valid
+  rỗng về mặt cấu trúc: 59.050 dòng 0 local cause / 15.394 dòng đúng 1
+  / 0 dòng >1 trên 74.444 dòng) — bỏ qua, không thay bằng số tự định
+  nghĩa.
 
-### 4.1. Bổ sung Tracks A–G (23/11/2026 — nói 2 phút, xem `muc3/track-*/`)
+### 4.1. Đợt kiểm chứng protocol bổ sung (21–23/11/2026 — nói 2 phút)
 
-- **Đa seed (Track A):** CartPole 91,69% ± 0,15pp, LunarLander 83,58% ±
-  1,36pp (n=4) — số seed 99 không phải may mắn một lần. Split CartPole
-  đúng protocol notebook: 92,86% / 92,70%.
-- **LunarLander 200 episode (Track B):** 83,11% / 82,69%, gap thu từ
-  −5,08pp còn −3,91pp — 200 episode một mình không đưa về khớp paper.
-- **MicroRTS 500 episode (Track C vòng 3, 01/12/2026):** 22 cạnh
-  (200-ep: 24 cạnh), dedup 0 dòng, valid set vẫn rỗng — vấn đề là cấu
-  trúc, không phải cỡ mẫu; checkpoint đã xác minh trùng byte với bản
-  tác giả gửi.
-- **PongDuel (Track D):** xem caveat trên; seed 2 cho đồ thị 52 vs 53
-  cạnh (Jaccard 0,810), action giống hệt — kết luận NO-GO đứng vững.
-- **Chẩn đoán (Track G):** ATE LunarLander vs HTE Jaccard ~0,54–0,59;
-  CartPole 10/13 cạnh đã lưu ổn định — diagnostic, không đổi số chính.
+- **CartPole — sửa split:** chạy lại trên split không phân tầng đúng
+  protocol notebook cho 92,86% / 92,70%, chung test rows với baseline.
+- **LunarLander 200 episode:** 83,11% / 82,69%, gap còn −3,91pp —
+  200 episode một mình không đưa về khớp paper.
+- **MicroRTS 500 episode (01/12/2026):** 22 cạnh (200-ep: 24 cạnh),
+  dedup 0 dòng, tập valid vẫn rỗng — vấn đề là cấu trúc, không phải cỡ
+  mẫu; checkpoint đã xác minh trùng byte với bản tác giả gửi.
+- **PongDuel:** xem caveat trên — fidelity không đo được, bỏ qua.
 
 ## 5. Hạn chế — nói thẳng (1 phút)
 
@@ -172,9 +161,9 @@ Nói thẳng 3 caveat:
    MicroRTS theo Table 1 — nhóm 3 đã chẩn đoán: tập valid rỗng là bản
    chất dữ liệu + cơ chế HTE (BART cho `action` chỉ có 1 nguyên nhân toàn
    cục nên ngưỡng >1 cờ không thể đạt được), không sửa được bằng cấu
-   hình; **Track C vòng 3 (01/12/2026): mở rộng lên đúng 500 episode theo
-   protocol của tác giả cũng không giải quyết được** — valid set vẫn
-   rỗng, fallback GROUP-DEFINED 24,94% / 27,51% — ghi rõ trong báo cáo.
+   hình; **mở rộng lên đúng 500 episode theo protocol của tác giả
+   (01/12/2026) cũng không giải quyết được** — tập valid vẫn rỗng,
+   fidelity bỏ qua — ghi rõ trong báo cáo.
 5. **"Đồ thị học được có đúng là nhân quả không?"** — Không chứng minh tuyệt
    đối. Bằng chứng tác giả đưa ra: dự đoán hành vi tốt (fidelity), học
    nhanh hơn PC/FCI (theo thời gian Table 1 — nhóm phát hiện thời gian đó
