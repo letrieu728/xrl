@@ -76,16 +76,19 @@ tác giả) → PongDuel (200 episode), seed 99, CPU-only. Chi tiết:
 `muc3/EXPERIMENT_REPORT.md`. MicroRTS đã chạy tối thiểu thật: sửa 22 chỗ
 import `stratvis` → `cxrl_microRTS` trong 8 file, lấy checkpoint PPO
 `agent-3.pt` công khai (SHA-256 `ad21e903…`, 5.433.185 tham số, không đưa
-vào repo), env thật chạy được, **200 episode / 10.001 transition**, đồ thị
-toàn cục **24 cạnh**, dashboard Flask đã sửa xong **9 lượt kiểm tra
-trên 7 route đều 200** (kể cả `/get_local_causal`, sửa ở nhóm 3 ngày
-12/11/2026). Fidelity
+vào repo; đã xác minh trùng byte với bản tác giả gửi qua email
+30/11/2026), env thật chạy được, **500 episode / 25.158 transition**
+(đúng protocol 500-ep của tác giả, xác nhận qua email 30/11/2026; 200-ep
+trước đó 10.001 transition), đồ thị toàn cục **22 cạnh** (200-ep: 24
+cạnh), dashboard Flask đã sửa xong **9 lượt kiểm tra trên 7 route đều
+200** (kể cả `/get_local_causal`, sửa ở nhóm 3 ngày 12/11/2026). Fidelity
 MicroRTS theo Table 1 vẫn chưa có — nhóm 3 đã chẩn đoán tới cấp cơ chế:
 tập valid rỗng là bản chất dữ liệu + cơ chế HTE, không sửa được bằng cấu
-hình; **gấp đôi dữ liệu lên 200 episode (Track C, 23/11/2026) cũng
-không giải quyết được** — valid set vẫn rỗng, fallback GROUP-DEFINED
-BART 26,75% / 29,38%. Chi tiết:
-`muc3/microRTS-thu-nghiem.md`.
+hình; **mở rộng lên đúng 500 episode (Track C vòng 3, 01/12/2026) cũng
+không giải quyết được** — valid set vẫn rỗng (0/14.866 construction A,
+0/16.665 construction B), fallback GROUP-DEFINED BART 24,94% / 27,51%
+(200-ep: 26,75% / 29,38%). Chi tiết:
+`muc3/microRTS-thu-nghiem.md` + `muc3/track-c-microrts/results/TRACK-C-REPORT-500EP.md`.
 
 Số chốt của nhóm (accuracy / F1 so được với Table 1 — F1 nhị phân ở CartPole,
 weighted-F1 ở LunarLander/PongDuel; baseline CartPole đã sửa ngày 12/11/2026
@@ -124,8 +127,10 @@ Nói thẳng 3 caveat:
   đúng protocol notebook: 92,86% / 92,70%.
 - **LunarLander 200 episode (Track B):** 83,11% / 82,69%, gap thu từ
   −5,08pp còn −3,91pp — 200 episode một mình không đưa về khớp paper.
-- **MicroRTS 200 episode (Track C):** 24 cạnh, dedup 0 dòng, valid set
-  vẫn rỗng — vấn đề là cấu trúc, không phải cỡ mẫu.
+- **MicroRTS 500 episode (Track C vòng 3, 01/12/2026):** 22 cạnh
+  (200-ep: 24 cạnh), dedup 0 dòng, valid set vẫn rỗng — vấn đề là cấu
+  trúc, không phải cỡ mẫu; checkpoint đã xác minh trùng byte với bản
+  tác giả gửi.
 - **PongDuel (Track D):** xem caveat trên; seed 2 cho đồ thị 52 vs 53
   cạnh (Jaccard 0,810), action giống hệt — kết luận NO-GO đứng vững.
 - **Chẩn đoán (Track G):** ATE LunarLander vs HTE Jaccard ~0,54–0,59;
@@ -138,8 +143,9 @@ Nói thẳng 3 caveat:
 - Nhóm: CartPole thua DT ở paper (91,4% vs 94,1%) — đó là số của tác giả,
   không phải lỗi của nhóm; BART cần R/dbarts, cài khó, VM restart xóa R 2 lần
   trong ngày làm; số BART có nhiễu ±1–2 cạnh; fidelity MicroRTS theo
-  protocol vẫn chưa đo được (đã chẩn đoán tới cấp cơ chế, cả ở 200
-  episode); LunarLander 200-ep vẫn lệch paper −3,91pp wF1.
+  protocol vẫn chưa đo được (đã chẩn đoán tới cấp cơ chế, cả ở 500
+  episode đúng protocol của tác giả); LunarLander 200-ep vẫn lệch paper
+  −3,91pp wF1.
 - Repo tác giả có bug đã tìm thấy: `counterfactual()` gọi `self.pi.predict`
   trong khi `pi` là hàm; `HTE` assert hardcode 500; `infer_causes_ate_barl`
   import module không tồn tại; MicroRTS import `stratvis` sót (nhóm đã sửa
@@ -158,16 +164,17 @@ Nói thẳng 3 caveat:
    `dpkg -i /var/cache/apt/archives/*.deb` rồi cài lại dbarts.
 4. **"MicroRTS chạy tới đâu?"** — Nhóm đã chạy tối thiểu thật: sửa 22 chỗ
    import `stratvis` → `cxrl_microRTS` trong 8 file, lấy checkpoint PPO
-   `agent-3.pt` công khai (không đưa vào repo), env thật chạy được,
-   **200 episode / 10.001 transition, đồ thị toàn cục 24 cạnh**, dashboard đã
-   sửa xong (9 lượt kiểm tra trên 7 route đều 200, kể cả
-   `/get_local_causal`). Chưa có
-   fidelity MicroRTS theo Table 1 — nhóm 3 đã chẩn đoán: tập valid rỗng
-   là bản chất dữ liệu + cơ chế HTE (BART cho `action` chỉ có 1 nguyên
-   nhân toàn cục nên ngưỡng >1 cờ không thể đạt được), không sửa được
-   bằng cấu hình; **Track C (23/11/2026): gấp đôi dữ liệu cũng không
-   giải quyết được** — valid set vẫn rỗng, fallback GROUP-DEFINED
-   26,75% / 29,38% — ghi rõ trong báo cáo.
+   `agent-3.pt` công khai (không đưa vào repo; đã xác minh trùng byte với
+   bản tác giả gửi qua email 30/11/2026), env thật chạy được,
+   **500 episode / 25.158 transition, đồ thị toàn cục 22 cạnh** (200-ep:
+   10.001 transition, 24 cạnh), dashboard đã sửa xong (9 lượt kiểm tra
+   trên 7 route đều 200, kể cả `/get_local_causal`). Chưa có fidelity
+   MicroRTS theo Table 1 — nhóm 3 đã chẩn đoán: tập valid rỗng là bản
+   chất dữ liệu + cơ chế HTE (BART cho `action` chỉ có 1 nguyên nhân toàn
+   cục nên ngưỡng >1 cờ không thể đạt được), không sửa được bằng cấu
+   hình; **Track C vòng 3 (01/12/2026): mở rộng lên đúng 500 episode theo
+   protocol của tác giả cũng không giải quyết được** — valid set vẫn
+   rỗng, fallback GROUP-DEFINED 24,94% / 27,51% — ghi rõ trong báo cáo.
 5. **"Đồ thị học được có đúng là nhân quả không?"** — Không chứng minh tuyệt
    đối. Bằng chứng tác giả đưa ra: dự đoán hành vi tốt (fidelity), học
    nhanh hơn PC/FCI (theo thời gian Table 1 — nhóm phát hiện thời gian đó

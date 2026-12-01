@@ -738,3 +738,26 @@ rồi mới `/get_local_causal`.
 Nhóm 3a đã chạy GES trên dữ liệu MicroRTS ngày 12/11/2026. Toàn bộ kết
 quả GES (kết quả, script, file `ges.json`) đã gỡ khỏi repo ngày
 16/11/2026 cùng hướng mở rộng cũ; nội dung còn trong lịch sử git.
+
+## 13. Tiếp nối Track C — 200 episode (23/11/2026) và 500 episode (01/12/2026)
+
+Báo cáo này dừng ở dữ liệu 100 episode (nhóm 2–3a). Hai vòng tiếp nối
+của Track C được ghi ở file riêng, không ghi đè số trên:
+
+- **200 episode (Track C, 23/11/2026):** 10.001 transition, đồ thị 24
+  cạnh (nguyên nhân duy nhất của action là chính `action`), dedup §4.1
+  loại 0 dòng, tập valid theo protocol notebook vẫn rỗng (0/5.832
+  construction A, 0/6.562 construction B), fallback GROUP-DEFINED
+  (nofilter, construction A) BART 26,75% / 29,38% wF1, thua majority
+  63,27%. Chi tiết: `muc3/track-c-microrts/results/TRACK-C-REPORT-200EP.md`.
+- **500 episode (Track C vòng 3, 01/12/2026):** mở rộng lên đúng protocol
+  500-ep của tác giả (xác nhận qua email 30/11/2026: chạy agent đã train
+  500 episode, ghi các strategy state duy nhất). 25.158 transition, đồ
+  thị **22 cạnh** (nguyên nhân duy nhất của action là `timestep`),
+  Jaccard 0,353 so với đồ thị 200-ep, dedup loại 0 dòng, tập valid vẫn
+  **rỗng** (0/14.866 construction A, 0/16.665 construction B) — vấn đề
+  là cấu trúc, không phải cỡ mẫu; fallback GROUP-DEFINED (nofilter,
+  construction A) BART **24,94% / 27,51%** wF1, thua majority 64,02%.
+  Checkpoint `agent-3.pt` đã xác minh trùng byte với bản tác giả gửi qua
+  email (SHA-256 `ad21e903…60db`, kiểm chứng 01/12/2026). Chi tiết:
+  `muc3/track-c-microrts/results/TRACK-C-REPORT-500EP.md`.

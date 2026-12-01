@@ -40,7 +40,7 @@ hình ảnh, paper và bản dịch, các patch) nằm ở thư mục Drive
 | Tái hiện CartPole (BART thật, seed 99) | 91,62% / F1 91,50%; đa seed (n=4): 91,69% ± 0,15pp / 91,62% ± 0,11pp; split đúng protocol notebook: 92,86% / 92,70% | Paper 91,4% / 91,6% — gần như khớp |
 | Tái hiện LunarLander (BART thật, seed 99) | **200 episode: 83,11% / weighted-F1 82,69%** (30-ep gốc: 82,80% / 81,52%; đa seed 30-ep: 83,58% ± 1,36pp / 82,86% ± 1,30pp) | Paper 88,7% / 86,6% — thấp hơn 5,59 / 3,91 điểm % (trước: 5,90 / 5,08) |
 | Tái hiện PongDuel | **92,51% / weighted-F1 92,47% / macro-F1 84,10% (GROUP-DEFINED, n_test=29.778)** | Fidelity theo protocol paper **không đo được** (tập valid rỗng về mặt cấu trúc); số GROUP-DEFINED **không so** với Table 1 |
-| MicroRTS-Lite | Chạy thật **200 episode / 10.001 transition**, đồ thị **24 cạnh**, dashboard 9 lượt kiểm tra trên 7 route đều 200 | Fidelity theo đúng protocol **không đo được** (tập valid vẫn rỗng); fallback GROUP-DEFINED BART 26,75% / 29,38%, thua majority 63,27% |
+| MicroRTS-Lite | Chạy thật **500 episode / 25.158 transition** (đúng protocol 500-ep của tác giả, xác nhận qua email 30/11/2026; 200-ep trước đó: 10.001 transition), đồ thị **22 cạnh** (200-ep: 24 cạnh), dashboard 9 lượt kiểm tra trên 7 route đều 200 | Fidelity theo đúng protocol **không đo được** (tập valid vẫn rỗng — cả ở 500 episode, vấn đề cấu trúc chứ không phải cỡ mẫu); fallback GROUP-DEFINED BART 24,94% / 27,51%, thua majority 64,02% (200-ep: 26,75% / 29,38%, majority 63,27%) |
 | Counterfactual (DiCE) | 25/25 (heuristic) kiểm chứng lật đúng action | Code gốc của tác giả không chạy được, nhóm đã sửa |
 | Nghiên cứu chuyên gia (expert study) | **Không làm** | Ngoài khả năng của sinh viên (xem "Hạn chế") |
 
@@ -59,7 +59,9 @@ Hai điểm đáng chú ý nhất:
 Sau rà soát audit 15 gap (G1–G15), nhóm chạy thêm các track bổ sung,
 CPU-only, $0, không ghi đè file Mục 3 gốc. Số chốt dưới đây thay thế/bổ
 sung số seed-99 gốc ở những chỗ ghi rõ; mọi số đều đọc từ file JSON/log
-trong `muc3/track-*/`.
+trong `muc3/track-*/`. Riêng Track C được mở rộng tiếp lên 500 episode
+(vòng 3, đúng protocol của tác giả) và merge ngày 01/12/2026; số 200-ep
+giữ kèm làm cột đối chiếu.
 
 | Track | Kết quả chốt | Nhãn |
 |---|---|---|
@@ -67,7 +69,7 @@ trong `muc3/track-*/`.
 | A — CartPole split fix (G6) | BART 92,86% / 92,70% trên split không phân tầng của notebook, chung test rows với baseline (LR 90,64% / DT 95,45%) | Số đúng protocol notebook; **không** ghi "+1,24pp nhờ đổi split" |
 | A — Timing 5 lần (G10) | PC/FCI/GES wall-clock, không so với Table 1 | Xem `muc3/track-a-multiseed/summary/track_a_summary.json` |
 | B — LunarLander 200 ep (G1+G7) | 83,11% / wF1 82,69% / macro-F1 72,80%; đồ thị 56 cạnh; gap wF1 còn −3,91pp (trước −5,08pp) | Caveat: 30-ep chạy lại trên Linux cho 7.005 transitions (gốc Windows 7.382) — Box2D khác nền tảng |
-| C — MicroRTS 200 ep (G1+G4+G9) | 200 ep / 10.001 transitions; đồ thị 24 cạnh (Jaccard 0,343 so với đồ thị 100-ep); dedup 0 dòng; valid set **vẫn rỗng**; fallback GROUP-DEFINED 26,75% / 29,38% | Không so fallback với Table 1; không trình bày 24 cạnh như "ổn định hơn" |
+| C — MicroRTS 500 ep (G1+G4+G9; vòng 3, merge 01/12/2026) | **500 ep / 25.158 transitions** (đúng protocol 500-ep của tác giả, email 30/11/2026); đồ thị **22 cạnh** (Jaccard 0,353 so với đồ thị 200-ep; 200-ep: 24 cạnh, 10.001 transitions, Jaccard 0,343 so với 100-ep); dedup 0 dòng; valid set **vẫn rỗng** (0/14.866 construction A, 0/16.665 construction B); fallback GROUP-DEFINED **24,94% / 27,51%** (200-ep: 26,75% / 29,38%) | Không so fallback với Table 1; không trình bày 22 cạnh như "ổn định hơn"; valid rỗng ở 500 ep = vấn đề cấu trúc, không phải cỡ mẫu |
 | D — PongDuel (G8+G9) | Protocol paper **không đo được**: 59.050 dòng 0 local cause / 15.394 dòng đúng 1 / 0 dòng >1; GROUP-DEFINED 92,51% / 92,47% / 84,10% (n_test=29.778; seed 42: 92,22% / 92,18% / 83,94%); #Rep=12 đã giải thích | Số GROUP-DEFINED không so với Table 1; số notebook-literal 47,45% chỉ là chú thích |
 | D — PongDuel seed 2 (G2) | 53 vs 52 cạnh, Jaccard 0,810, 14/21 target giống hệt, action `[agent1_row]` giống hệt — kết luận NO-GO đứng vững | Xem `muc3/track-f-remaining-gaps/results/pongduel-seed2/comparison_vs_stored.md` |
 | F — Gap còn lại | G6-LunarLander **không có gap**; G5 timestep chỉ là diagnostic (cả CartPole lẫn LunarLander); G10/G13/G15 xác nhận đã đóng | Xem `muc3/track-f-remaining-gaps/GAPS-CLOSURE-REPORT.md` |
@@ -76,6 +78,7 @@ trong `muc3/track-*/`.
 Chi tiết từng track: `muc3/track-a-multiseed/README.md`,
 `muc3/track-b-lunarlander-200ep/TRACK-B-REPORT.md`,
 `muc3/track-c-microrts/results/TRACK-C-REPORT-200EP.md`,
+`muc3/track-c-microrts/results/TRACK-C-REPORT-500EP.md`,
 `muc3/track-d2-pongduel-measure/MERGE-NOTE.md`,
 `muc3/track-f-remaining-gaps/GAPS-CLOSURE-REPORT.md`,
 `muc3/track-g-ate-edgeweights/REPORT.md`.
@@ -196,7 +199,10 @@ Chi tiết: `muc3/microRTS-thu-nghiem.md`.
 
 - Sửa **22 chỗ** import `stratvis` → `cxrl_microRTS` trong **8 file**;
   lấy được checkpoint PPO `agent-3.pt` công khai (SHA-256 `ad21e903…`,
-  load strict OK, 5.433.185 tham số, **không đưa vào repo**).
+  load strict OK, 5.433.185 tham số, **không đưa vào repo**). Checkpoint
+  này đã được xác minh **trùng byte** với bản tác giả gửi qua email
+  30/11/2026 (SHA-256 `ad21e903…60db`, kiểm chứng 01/12/2026) — caveat
+  về nguồn gốc checkpoint đóng hẳn.
 - Env thật chạy được (JVM + PPO trả action hợp lệ). Dashboard Flask:
   `/get_board_state` → **200** (trả board thật),
   `/compute_global_causal` → **200** sau khi tự sinh thư mục `data/` từ
@@ -205,27 +211,33 @@ Chi tiết: `muc3/microRTS-thu-nghiem.md`.
   thật; patch `muc3/dashboard-local-causal-fix.patch`). **9 lượt kiểm
   tra trên 7 route đều trả 200**, với điều kiện `R_LIBS` trỏ tới dbarts
   và gọi `/compute_global_causal` trước.
-- Đồ thị toàn cục **24 cạnh** từ **200 episode / 10.001 transition** thật
-  (1.026,8 giây học BART cho 13 lượt fit: 12 target state + target
-  action; 100-ep gốc: 23 cạnh / 498,3 giây). Đồ thị 200-ep khác mạnh đồ
-  thị 100-ep (Jaccard 0,343) — gấp đôi dữ liệu không làm đồ thị ổn định
-  hơn; refit lần 2 trên cùng dữ liệu 200-ep cho đồ thị giống hệt lần 1
-  (Jaccard 1,000) nên khác biệt là hiệu ứng dữ liệu mới, không phải nhiễu
-  refit. Hiệu đính: đồ thị bước 3 ghi "10 episode / 537 transition"
-  thực ra chỉ có 8 episode duy nhất (109 transition bị đếm trùng do seed
-  ở cấp import).
+- Đồ thị toàn cục **22 cạnh** từ **500 episode / 25.158 transition** thật
+  (2.726,4 giây học BART cho 14 target; 200-ep: 24 cạnh / 1.026,8 giây;
+  100-ep gốc: 23 cạnh / 498,3 giây). Số episode 500 đúng protocol của
+  tác giả cho các model đã train của họ (xác nhận qua email 30/11/2026;
+  paper §5.1 ghi 200). Đồ thị 500-ep khác đồ thị 200-ep (Jaccard 0,353;
+  đồ thị 200-ep vs 100-ep: 0,343) — tăng dữ liệu không làm đồ thị ổn
+  định hơn; refit lần 2 trên cùng dữ liệu 200-ep cho đồ thị giống hệt
+  lần 1 (Jaccard 1,000) nên khác biệt là hiệu ứng dữ liệu mới, không
+  phải nhiễu refit. Hiệu đính: đồ thị bước 3 ghi "10 episode / 537
+  transition" thực ra chỉ có 8 episode duy nhất (109 transition bị đếm
+  trùng do seed ở cấp import).
 - **Fidelity MicroRTS theo đúng protocol notebook thì không đo được —
-  cả ở 200 episode** (tập valid vẫn rỗng: action chỉ có 1 cause toàn cục
-  (100-ep: `heavy2`; 200-ep: chính `action`), không hàng nào có >1 cạnh
-  local vào nút action). Nhóm 3 đã chẩn đoán tới cấp cơ chế: cờ local ⊆
-  nguyên nhân toàn cục nên ngưỡng >1 cờ không thể đạt được về mặt toán
-  học; 13/14 cột treatment có 0 cluster HTE có ý nghĩa; BART cho target
-  `action` fit kém (R² = 0,107). Không nới ngưỡng, không sinh số fidelity
-  mới. Bản không-lọc GROUP-DEFINED (ghi rõ là lệch protocol) trên
-  200-ep cho BART **26,75% / 29,38% wF1** (construction A; construction B
-  không fit được BART trên 200-ep), thua xa baseline đa số 63,27% — con
-  số 86,0%/85,9% của paper không tái tạo được từ repo (paper không cho
-  mã hóa action). Dedup §4.1 trên 200-ep: **0 dòng bị loại**.
+  cả ở 500 episode** (tập valid vẫn rỗng: 0/14.866 construction A,
+  0/16.665 construction B; action chỉ có 1 cause toàn cục (100-ep:
+  `heavy2`; 200-ep: chính `action`; 500-ep: `timestep`), không hàng nào
+  có >1 cạnh local vào nút action). Nhóm 3 đã chẩn đoán tới cấp cơ chế:
+  cờ local ⊆ nguyên nhân toàn cục nên ngưỡng >1 cờ không thể đạt được
+  về mặt toán học; 13/14 cột treatment có 0 cluster HTE có ý nghĩa; BART
+  cho target `action` fit kém (R² = 0,107). Không nới ngưỡng, không sinh
+  số fidelity mới. Tăng dữ liệu lên đúng protocol 500-ep của tác giả
+  không giải quyết được — vấn đề là cấu trúc, không phải cỡ mẫu (đã kiểm
+  chứng ở 100, 200 và 500 episode). Bản không-lọc GROUP-DEFINED (ghi rõ
+  là lệch protocol) trên 500-ep cho BART **24,94% / 27,51% wF1**
+  (construction A; 200-ep: 26,75% / 29,38%), thua xa baseline đa số
+  64,02% (200-ep: 63,27%) — con số 86,0%/85,9% của paper không tái tạo
+  được từ repo (paper không cho mã hóa action). Dedup §4.1 trên 500-ep:
+  **0 dòng bị loại** (giống 200-ep).
 
 ### Counterfactual (DiCE) — code gốc không chạy được, nhóm sửa và chạy được
 
@@ -246,10 +258,10 @@ Giới hạn chung: chưa thử PongDuel/MicroRTS; DiCE dùng phương pháp
   năm, >1.000 giờ), IRB, chạy crossover với SHAP — ngoài khả năng của
   sinh viên trong phạm vi tiểu luận. Nhóm không làm và không thay bằng
   khảo sát bạn cùng lớp rồi ghi thành expert study.
-- **Fidelity MicroRTS theo đúng protocol:** tập valid rỗng (xem trên);
-  nhóm 3 đã chẩn đoán tới cấp cơ chế và xác nhận không sửa được bằng cấu
-  hình. Dashboard thì **đã sửa xong** (9 lượt kiểm tra trên 7 route đều
-  200).
+- **Fidelity MicroRTS theo đúng protocol:** tập valid rỗng (xem trên) —
+  vẫn rỗng cả ở 500 episode đúng protocol của tác giả; nhóm 3 đã chẩn
+  đoán tới cấp cơ chế và xác nhận không sửa được bằng cấu hình. Dashboard
+  thì **đã sửa xong** (9 lượt kiểm tra trên 7 route đều 200).
 - **PongDuel:** fidelity theo protocol paper không đo được (tập valid
   rỗng về mặt cấu trúc); số báo cáo là GROUP-DEFINED 92,51% / 92,47% /
   84,10%, không so với Table 1. **LunarLander** nay đã chạy 200 episode
@@ -274,7 +286,7 @@ XRL/
 │   └── CausalXRL-MUC3-CODEX-HANDOFF.md # quy tắc giao việc làm Mục 3
 └── muc3/                      # Mục 3 — Thực nghiệm của sinh viên
     ├── EXPERIMENT_REPORT.md   # báo cáo Mục 3 (đọc file này trước)
-    ├── microRTS-thu-nghiem.md # báo cáo MicroRTS (200 ep, dashboard, fidelity)
+    ├── microRTS-thu-nghiem.md # báo cáo MicroRTS (100 ep + tiếp nối 200/500 ep, dashboard, fidelity)
     ├── counterfactual-thu-nghiem.md # báo cáo counterfactual heuristic (25/25 kiểm chứng lật)
     ├── counterfactual_*.json/.csv # kết quả counterfactual (heuristic/PD) + log chạy
     ├── dashboard-fix.patch    # patch sửa dashboard (nhóm 2)
@@ -288,7 +300,7 @@ XRL/
                                # baselines_recomputed/aligned
     ├── track-a-multiseed/     # đa seed BART + split fix CartPole + timing 5 lần
     ├── track-b-lunarlander-200ep/ # LunarLander 200 episode
-    ├── track-c-microrts/      # MicroRTS 200 episode (đồ thị 24 cạnh, fidelity)
+    ├── track-c-microrts/      # MicroRTS 200 + 500 episode (đồ thị 24 → 22 cạnh, fidelity)
     ├── track-d2-pongduel-measure/ # PongDuel: cơ chế valid rỗng + số GROUP-DEFINED
     ├── track-f-remaining-gaps/ # đóng G5/G6/G10/G13/G15 + so sánh PongDuel seed 2
     └── track-g-ate-edgeweights/ # ATE LunarLander + trọng số cạnh CartPole (diagnostic)

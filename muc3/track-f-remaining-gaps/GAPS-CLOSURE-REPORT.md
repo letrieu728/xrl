@@ -161,3 +161,23 @@ Chi tiết: `PROVENANCE.md`.
 - `logs/` — log từng target
 - `MANIFEST.sha256` — kiểm chứng các file đã có tại thời điểm báo cáo (file
   của full run PongDuel sẽ được thêm khi run xong)
+
+## 8. Cập nhật 01/12/2026 (Track C vòng 2–3 — thay thế các dòng "đang chạy" ở §5–§6)
+
+- **G1 (MicroRTS episode): đã đóng ở 500 episode.** Track C vòng 2 thu
+  đủ 200 episode (23/11/2026, 10.001 transition); vòng 3 mở rộng lên
+  500 episode (01/12/2026, 25.158 transition). Dòng §5 "500 chỉ là suy
+  đoán từ tên file `scm500_hte.pickle`" đã bị thay thế: tác giả xác nhận
+  qua email 30/11/2026 protocol của các model đã train của họ là chạy
+  agent 500 episode và ghi các strategy state duy nhất; checkpoint
+  `agent-3.pt` nhóm dùng đã xác minh trùng byte với bản tác giả gửi
+  (SHA-256 `ad21e903…60db`, kiểm chứng 01/12/2026).
+- **G9 (MicroRTS fidelity): vẫn mở về mặt cấu trúc, không còn là "chờ
+  dữ liệu".** Ở 500 episode, tập valid theo protocol notebook vẫn rỗng
+  (0/14.866 construction A, 0/16.665 construction B; action chỉ có 1
+  nguyên nhân toàn cục `timestep`); fallback GROUP-DEFINED (nofilter,
+  construction A) BART 24,94% / 27,51%, thua majority 64,02% (200-ep:
+  26,75% / 29,38%, majority 63,27%). Đồ thị 500-ep: 22 cạnh (200-ep: 24
+  cạnh), Jaccard 0,353; dedup loại 0 dòng. Chi tiết:
+  `muc3/track-c-microrts/results/TRACK-C-REPORT-500EP.md` (200-ep:
+  `TRACK-C-REPORT-200EP.md`).

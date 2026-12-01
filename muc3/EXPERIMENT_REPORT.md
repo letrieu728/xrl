@@ -48,6 +48,24 @@ the reported numbers except where stated:
 
 Note 2026-11-16: the GES structure-learning runs of 2026-11-12 (group 3a) were removed from the repo together with the old extension direction; the results remain in git history. The PC/FCI wall-clock timings in `metrics.json` are untouched replication baselines.
 
+## Note 2026-12-01 (MicroRTS follow-up)
+
+MicroRTS was outside this report's original scope (see "Scope and
+conditions" below), but it was later run end-to-end in Track C. The
+200-episode run (2026-11-23) collected 10,001 transitions and learned a
+24-edge graph; the notebook-protocol fidelity valid set stayed empty
+(0/5,832 construction A, 0/6,562 construction B), with a GROUP-DEFINED
+nofilter fallback of 26.75% / 29.38% (majority 63.27%). The collection
+was then extended to the author's own 500-episode protocol (confirmed
+by email 2026-11-30; checkpoint `agent-3.pt` verified byte-identical to
+the author's copy, SHA-256 `ad21e903…60db`): 25,158 transitions, a
+22-edge graph (Jaccard 0.353 vs the 200-episode graph), dedup removed 0
+rows, and the valid set is still empty (0/14,866 A, 0/16,665 B) —
+structural, not a sample-size effect. GROUP-DEFINED fallback at 500
+episodes: 24.94% / 27.51% (majority 64.02%). Details:
+`track-c-microrts/results/TRACK-C-REPORT-200EP.md` and
+`track-c-microrts/results/TRACK-C-REPORT-500EP.md`.
+
 ## Scope and conditions
 
 - No RL agent was trained. CartPole uses the repository's hand-written linear policy; LunarLander uses its hand-written PD controller; PongDuel uses the repository's strong/weak heuristic joint policy.

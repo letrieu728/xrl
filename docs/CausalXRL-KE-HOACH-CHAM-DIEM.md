@@ -6,6 +6,11 @@
 > GROUP-DEFINED 26,75% / 29,38%), PongDuel GROUP-DEFINED 92,51% /
 > 92,47% / 84,10% (protocol paper không đo được), Track G diagnostic
 > (ATE + trọng số cạnh).
+> **Cập nhật 01/12/2026:** MicroRTS mở rộng lên 500 episode (Track C
+> vòng 3, đúng protocol 500-ep của tác giả xác nhận qua email
+> 30/11/2026) — 22 cạnh, valid set vẫn rỗng, fallback GROUP-DEFINED
+> 24,94% / 27,51%; số 200-ep giữ làm đối chiếu; checkpoint `agent-3.pt`
+> đã xác minh trùng byte với bản tác giả gửi.
 > Cột "hiện trạng" ở §1–§2 vẫn giữ nguyên làm lịch sử (viết 11/11,
 > trước khi chạy thực nghiệm); số chốt xem `README.md`,
 > `SO-SANH-TAC-GIA-VS-NHOM.md` và §7 mới dưới đây. Mục §3 "Chưa chạy"
@@ -182,14 +187,14 @@ A–G", `SO-SANH-TAC-GIA-VS-NHOM.md` §11):
 
 | Hạng mục kế hoạch | Trạng thái sau merge |
 |---|---|
-| §1 Nội dung 50% — số chạy thật ở §3 | **Đã có:** CartPole đa seed 91,69% ± 0,15pp; LunarLander 200-ep 83,11% / 82,69%; PongDuel GROUP-DEFINED 92,51%; MicroRTS 200-ep 24 cạnh (fidelity protocol vẫn không đo được, đã chẩn đoán) |
+| §1 Nội dung 50% — số chạy thật ở §3 | **Đã có:** CartPole đa seed 91,69% ± 0,15pp; LunarLander 200-ep 83,11% / 82,69%; PongDuel GROUP-DEFINED 92,51%; MicroRTS 500-ep 22 cạnh (200-ep: 24 cạnh; fidelity protocol vẫn không đo được, đã chẩn đoán) |
 | §1 Nội dung — vì sao CartPole thua DT | Giữ nguyên phân tích (paper 91,4% vs 94,1%) |
 | §1 Nội dung — tốc độ học cấu trúc | Đã đo wall-clock thật + timing 5 lần (Track A); kết luận giữ nguyên: số Table 1 là timer mô phỏng, không so trực tiếp được |
 | §1 Nội dung — 8 chuyên gia 8/8 vs 4/8 | Không đổi (không làm expert study) |
 | §1 Nội dung — 1 mở rộng làm được (§4) | Không làm mở rộng — repo chỉ giữ tái lập (Mục 3); §4 là kế hoạch lịch sử 11/11 |
-| §2 Thực nghiệm 20% — chạy thật 3 môi trường gym | **Đã chạy xong + bổ sung:** LL 200 ep, MicroRTS 200 ep, đa seed, split fix, timing 5 lần |
-| §2 Thực nghiệm — MicroRTS | Đã chạy 200 episode (đúng paper §5.1); fidelity protocol vẫn không đo được — ghi rõ là giới hạn, không giấu |
-| §3 — "Không làm MicroRTS" | **Đã thay đổi:** MicroRTS đã chạy được 200 episode + dashboard sửa xong (nhóm 2–3); chỉ fidelity protocol là không đo được |
+| §2 Thực nghiệm 20% — chạy thật 3 môi trường gym | **Đã chạy xong + bổ sung:** LL 200 ep, MicroRTS 500 ep (200 ep trước đó), đa seed, split fix, timing 5 lần |
+| §2 Thực nghiệm — MicroRTS | Đã chạy 500 episode (đúng protocol tác giả xác nhận qua email 30/11/2026; 200-ep trước đó đúng paper §5.1); fidelity protocol vẫn không đo được — ghi rõ là giới hạn, không giấu |
+| §3 — "Không làm MicroRTS" | **Đã thay đổi:** MicroRTS đã chạy được 500 episode + dashboard sửa xong (nhóm 2–3); chỉ fidelity protocol là không đo được |
 | §4 A — Ablation + ổn định | Đã làm một phần bằng BART thật: đa seed (Track A), sensitivity ATE/CI (Track G, diagnostic) — chưa có ablation theo số episode |
 | §4 B — Sửa bug + counterfactual | Counterfactual đã chạy 25/25 (nhóm 2); bug `counterfactual()` đã sửa bằng patch |
 
