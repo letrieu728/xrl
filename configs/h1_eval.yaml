@@ -1,0 +1,7 @@
+# H1 evaluation target synchronized with locked Gate G3 (0.9 * 0.724 = 0.6516 -> 0.652)
+g3_oracle_threshold: 0.724
+h1_target_success: 0.652
+tune_seeds: [100, 101, 102, 103, 104]
+eval_seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+note: "C9 ceiling (0.724 at wind=15.0, turbulence=1.0, 2M steps) reflects the PPO-without-normalization algorithm family shared by C0-C9; not claimed as task-optimal."
+

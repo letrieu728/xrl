@@ -1,0 +1,42 @@
+name: C5
+description: "Confounding ablation: LoRA (r=8) + unadjusted BART (theta, a) shaping"
+regimes: ["E1"]
+total_budget: 1000000
+is_causal: true
+k_rounds: 1
+collection_steps_per_round: 100000
+warm_start: true
+use_lora: true
+lora_r: 8
+lora_alpha: 16
+shaping_enabled: true
+causal_source: bart_c5_unadjusted
+shaping_lambda: 0.1
+shaping_clip: 3.0
+shaping_decay_start: 0.8
+gamma_lcb: 1.0
+aux_loss_enabled: false
+env_mode_override: null
+env_t_cfg: configs/env_t.yaml
+g3_oracle_threshold: 0.724
+h1_target_success: 0.652
+ppo:
+  n_envs: 8
+  n_steps: 256
+  gamma: 0.999
+  gae_lambda: 0.98
+  clip_coef: 0.2
+  ent_coef: 0.01
+  vf_coef: 0.5
+  max_grad_norm: 0.5
+  update_epochs: 4
+  num_minibatches: 32
+  lr: 0.001
+  critic_lr: null
+  anneal_lr: true
+  clip_vloss: false
+  target_kl: 0.02
+  eval_every: 50000
+  eval_episodes: 50
+  final_eval_episodes: 200
+

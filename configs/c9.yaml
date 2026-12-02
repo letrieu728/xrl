@@ -1,0 +1,35 @@
+name: C9
+description: "Oracle PPO trained from scratch on Env-T-dense (2M RL steps, Gate G3 threshold=0.724)"
+regimes: ["E1", "E2"]
+total_budget: 2000000
+is_causal: false
+k_rounds: 1
+collection_steps_per_round: 0
+warm_start: false
+use_lora: false
+shaping_enabled: false
+aux_loss_enabled: false
+env_mode_override: env_t_dense
+env_t_cfg: configs/env_t.yaml
+g3_oracle_threshold: 0.724
+h1_target_success: 0.652
+ppo:
+  n_envs: 8
+  n_steps: 256
+  gamma: 0.999
+  gae_lambda: 0.98
+  clip_coef: 0.2
+  ent_coef: 0.01
+  vf_coef: 0.5
+  max_grad_norm: 0.5
+  update_epochs: 4
+  num_minibatches: 32
+  lr: 0.0003
+  critic_lr: null
+  anneal_lr: true
+  clip_vloss: false
+  target_kl: 0.02
+  eval_every: 50000
+  eval_episodes: 50
+  final_eval_episodes: 200
+
