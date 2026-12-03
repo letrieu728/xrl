@@ -1,0 +1,41 @@
+frozen: true
+g3_oracle_threshold: 0.724
+h1_target_success: 0.652
+primary_detector: side_engine_low_alt_stable
+secondary_detector: wrong_way_side_engine
+candidates:
+- name: side_engine_low_alt_stable
+  description: Firing side orientation engine (action in {1, 3}) while airborne (leg1==0,
+    leg2==0) at low altitude (y < 0.45) when |theta| < 0.08 and |omega| < 0.1.
+  thresholds:
+    y_max: 0.45
+    theta_max: 0.08
+    omega_max: 0.1
+    actions:
+    - 1
+    - 3
+  env_n:
+    overall_rate: 0.0072515856236786465
+    crashed_ep_rate: 0.0
+    landed_ep_rate: 0.007280368475792244
+    n_steps: 47300
+  env_t:
+    overall_rate: 0.026317404781634596
+    crashed_ep_rate: 0.017619693029048682
+    landed_ep_rate: 0.03258774130509415
+    n_steps: 65166
+- name: wrong_way_side_engine
+  description: 'Firing side engine counter-productively when tilted (|theta| > 0.1:
+    theta > theta_min & action==3, or theta < -theta_min & action==1).'
+  thresholds:
+    theta_min: 0.1
+  env_n:
+    overall_rate: 0.06579281183932346
+    crashed_ep_rate: 0.1711229946524064
+    landed_ep_rate: 0.06537473733364464
+    n_steps: 47300
+  env_t:
+    overall_rate: 0.15627781358377069
+    crashed_ep_rate: 0.15282611084655115
+    landed_ep_rate: 0.15876620804394329
+    n_steps: 65166

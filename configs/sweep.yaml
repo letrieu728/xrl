@@ -1,0 +1,13 @@
+# Tune-seed hyperparameter sweep configuration (Rule 5: tune_seeds=[100..104] disjoint from eval_seeds=[0..9])
+tune_seeds: [100, 101, 102, 103, 104]
+eval_seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+c1_lr_grid: [0.00003, 0.0001, 0.0003]
+c4_shaping_lambda_grid: [0.05, 0.1, 0.25]
+c4_lora_r_grid: [4, 8, 16]
+c4_k_rounds_grid: [1, 2]
+g5_pilot:
+  tune_seeds: [100, 101]
+  median_abs_shaping_max: 0.3
+  shaping_lambda_candidates: [0.05, 0.1, 0.25]
+  shaping_clip_c: 3.0
+

@@ -1,0 +1,10 @@
+env_id: LunarLander-v3
+enable_wind: true
+wind_power: 15.0
+turbulence_power: 1.0
+calibrated: true
+calibrated_pi0_zero_shot_success: 0.45
+calibrated_pi0_zero_shot_return: 132.9
+g3_oracle_threshold: 0.724
+h1_target_success: 0.652
+g3_note: "C9 ceiling (0.724 at wind=15.0, turbulence=1.0, 2M steps) reflects the PPO-without-normalization algorithm family shared by C0-C9; not claimed as task-optimal."

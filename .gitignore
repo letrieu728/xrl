@@ -1,0 +1,28 @@
+# Virtual environment
+.venv/
+venv/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Experiment & run outputs (stored in Modal Volume / local runs)
+wandb/
+runs/
+checkpoints/
+data_cache/
+*.pt
+*.pth
+*.rds
+*.RData
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
