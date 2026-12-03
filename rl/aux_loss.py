@@ -31,6 +31,36 @@ class CausalAuxLoss:
         self.alpha_h = float(alpha_h)
         self.alpha_kl = float(alpha_kl)
 
+    @torch.no_grad()
+    def prepare_rollout_cache(
+        self,
+        b_obs: torch.Tensor,
+        pi0_ref: Any | None,
+    ) -> dict[str, torch.Tensor | None]:
+        """Compute (z, mask, log_probs0) once per rollout update rather than per minibatch."""
+        obs_np = b_obs.detach().cpu().numpy()
+        last_obs = self.shaping_hook._last_obs_np
+        if (
+            last_obs is not None
+            and self.shaping_hook._last_z_clipped is not None
+            and self.shaping_hook._last_mask is not None
+            and last_obs.shape == obs_np.shape
+            and np.array_equal(last_obs, obs_np)
+        ):
+            z_clipped = self.shaping_hook._last_z_clipped
+            mask = self.shaping_hook._last_mask
+        else:
+            _zu, z_clipped, mask, _tau = self.shaping_hook.compute_z(obs_np)
+
+        z_t = torch.from_numpy(z_clipped).to(b_obs.dtype)
+        mask_t = torch.from_numpy(mask.astype(np.float32)).to(b_obs.dtype)
+
+        log_probs0 = None
+        if pi0_ref is not None and self.alpha_kl > 0.0:
+            log_probs0 = F.log_softmax(pi0_ref.get_logits(b_obs), dim=-1)
+
+        return {"z_t": z_t, "mask_t": mask_t, "log_probs0": log_probs0}
+
     def __call__(
         self,
         agent: Any,
@@ -38,24 +68,34 @@ class CausalAuxLoss:
         obs: torch.Tensor,
         logits: torch.Tensor,
         entropy: torch.Tensor,
+        z_mb: torch.Tensor | None = None,
+        mask_mb: torch.Tensor | None = None,
+        log_probs0_mb: torch.Tensor | None = None,
     ) -> tuple[torch.Tensor, dict[str, float]]:
         probs = torch.softmax(logits, dim=-1)
         log_probs = F.log_softmax(logits, dim=-1)
 
-        with torch.no_grad():
-            obs_np = obs.detach().cpu().numpy()
-            _z_unclipped, z_clipped, mask, _tau = self.shaping_hook.compute_z(obs_np)
-            z_t = torch.from_numpy(z_clipped).to(logits.dtype)
-            mask_t = torch.from_numpy(mask.astype(np.float32)).to(logits.dtype)
+        if z_mb is not None and mask_mb is not None:
+            z_t = z_mb.to(logits.dtype)
+            mask_t = mask_mb.to(logits.dtype)
+        else:
+            with torch.no_grad():
+                obs_np = obs.detach().cpu().numpy()
+                _z_unclipped, z_clipped, mask, _tau = self.shaping_hook.compute_z(obs_np)
+                z_t = torch.from_numpy(z_clipped).to(logits.dtype)
+                mask_t = torch.from_numpy(mask.astype(np.float32)).to(logits.dtype)
 
         # Expected normalized causal advantage on supported states
         causal_pref_per_state = mask_t * torch.sum(probs * z_t, dim=-1)
         causal_pref = causal_pref_per_state.mean()
 
         if pi0_ref is not None and self.alpha_kl > 0.0:
-            with torch.no_grad():
-                logits0 = pi0_ref.get_logits(obs)
-                log_probs0 = F.log_softmax(logits0, dim=-1)
+            if log_probs0_mb is not None:
+                log_probs0 = log_probs0_mb.to(logits.dtype)
+            else:
+                with torch.no_grad():
+                    logits0 = pi0_ref.get_logits(obs)
+                    log_probs0 = F.log_softmax(logits0, dim=-1)
             kl_per_state = torch.sum(probs * (log_probs - log_probs0), dim=-1)
             kl_loss = kl_per_state.mean()
         else:
@@ -71,4 +111,3 @@ class CausalAuxLoss:
             "aux/entropy": float(ent_mean.item()),
         }
         return aux_term, info
-

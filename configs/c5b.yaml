@@ -11,7 +11,7 @@ lora_r: 8
 lora_alpha: 16
 shaping_enabled: true
 causal_source: mlp_forward_c5b
-shaping_lambda: 0.1
+shaping_lambda: 0.05
 shaping_clip: 3.0
 shaping_decay_start: 0.8
 gamma_lcb: 0.0

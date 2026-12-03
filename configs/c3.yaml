@@ -9,7 +9,7 @@ warm_start: true
 use_lora: false
 shaping_enabled: true
 causal_source: knn
-shaping_lambda: 0.1
+shaping_lambda: 0.05
 shaping_clip: 3.0
 shaping_decay_start: 0.8
 gamma_lcb: 1.0

@@ -348,6 +348,10 @@ def train_ppo(
         aux_metrics_acc: dict[str, list[float]] = {}
         kl_early_stops = 0
 
+        aux_cache: dict[str, torch.Tensor | None] | None = None
+        if aux_loss_fn is not None and hasattr(aux_loss_fn, "prepare_rollout_cache"):
+            aux_cache = aux_loss_fn.prepare_rollout_cache(b_obs=b_obs, pi0_ref=pi0_ref)
+
         for _epoch in range(cfg.update_epochs):
             np.random.shuffle(b_inds)
             epoch_kl_stopped = False
@@ -393,12 +397,19 @@ def train_ppo(
                 loss = pg_loss - cfg.ent_coef * entropy_loss + cfg.vf_coef * v_loss
 
                 if aux_loss_fn is not None:
+                    aux_kwargs: dict[str, Any] = {}
+                    if aux_cache is not None:
+                        aux_kwargs["z_mb"] = aux_cache["z_t"][mb_inds]
+                        aux_kwargs["mask_mb"] = aux_cache["mask_t"][mb_inds]
+                        if aux_cache["log_probs0"] is not None:
+                            aux_kwargs["log_probs0_mb"] = aux_cache["log_probs0"][mb_inds]
                     aux_term, aux_info = aux_loss_fn(
                         agent=agent,
                         pi0_ref=pi0_ref,
                         obs=b_obs[mb_inds],
                         logits=new_logits,
                         entropy=entropy,
+                        **aux_kwargs,
                     )
                     loss = loss + aux_term
                     for k, v in aux_info.items():

@@ -143,6 +143,9 @@ class ShapingHook:
         self.clip_c = float(clip_c)
         self.decay_start = float(decay_start)
         self.batch_stats_history: list[dict[str, float]] = []
+        self._last_obs_np: np.ndarray | None = None
+        self._last_z_clipped: np.ndarray | None = None
+        self._last_mask: np.ndarray | None = None
 
     def current_lambda(self, phase_progress: float) -> float:
         """Linearly decay lambda to 0 over [decay_start, 1.0] (last 20% by default)."""
@@ -177,6 +180,9 @@ class ShapingHook:
         raw_np = raw_rewards.detach().cpu().numpy().reshape(-1)
 
         _z_unclipped, z_clipped, mask, tau_tilde = self.compute_z(obs_np)
+        self._last_obs_np = obs_np
+        self._last_z_clipped = z_clipped
+        self._last_mask = mask
         lam_t = self.current_lambda(phase_progress)
         chosen_z = z_clipped[np.arange(len(act_np)), act_np]
         chosen_tau = tau_tilde[np.arange(len(act_np)), act_np]

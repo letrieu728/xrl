@@ -91,6 +91,38 @@ def test_c6_shuffled_adapter_and_c8_aux_loss() -> None:
     aux_term, info = aux(agent=agent, pi0_ref=pi0_ref, obs=obs, logits=logits, entropy=entropy)
     assert torch.isfinite(aux_term)
     assert abs(info["aux/kl_pi_pi0"]) < 1e-6
+
+    # Cached rollout lookup must match uncached evaluation identically and avoid extra compute_z calls
+    calls = {"n": 0}
+    orig_compute_z = hook.compute_z
+
+    def _counted_compute_z(obs_np):
+        calls["n"] += 1
+        return orig_compute_z(obs_np)
+
+    hook.compute_z = _counted_compute_z  # type: ignore[method-assign]
+    actions_dummy = torch.zeros(16, dtype=torch.long)
+    raw_dummy = torch.zeros(16, dtype=torch.float32)
+    hook.shape_batch(obs, actions_dummy, raw_dummy, phase_progress=0.5)
+    assert calls["n"] == 1
+
+    cache = aux.prepare_rollout_cache(b_obs=obs, pi0_ref=pi0_ref)
+    assert calls["n"] == 1, "prepare_rollout_cache must reuse shape_batch output without extra kNN calls"
+    aux_cached, info_cached = aux(
+        agent=agent,
+        pi0_ref=pi0_ref,
+        obs=obs,
+        logits=logits,
+        entropy=entropy,
+        z_mb=cache["z_t"],
+        mask_mb=cache["mask_t"],
+        log_probs0_mb=cache["log_probs0"],
+    )
+    assert calls["n"] == 1
+    assert torch.allclose(aux_term, aux_cached, atol=1e-7)
+    for k in info:
+        assert abs(info[k] - info_cached[k]) < 1e-7
+
     aux_term.backward()
     assert any(p.grad is not None for p in agent.actor_head.parameters())
 
